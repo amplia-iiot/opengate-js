@@ -170,7 +170,13 @@ export default class RequestSpec {
             Object.keys(field).forEach(name => this.set(name, field[name]));
             return this;
         }
-        this._header[String(field).toLowerCase()] = value;
+        const lower = String(field).toLowerCase();
+        // A header set again in another case replaces the first one. Kept apart, both reached the
+        // wire and were joined: `Content-Type: application/x-www-form-urlencoded, text/csv`.
+        Object.keys(this.header)
+            .filter(name => name !== field && name.toLowerCase() === lower)
+            .forEach(name => delete this.header[name]);
+        this._header[lower] = value;
         this.header[field] = value;
         return this;
     }

@@ -80,12 +80,13 @@ rejected before it is sent, with `statusCode` `400` and `reason: 'invalid-path'`
 | `mocks`                    | Answers matching requests locally instead of calling OpenGate — see [Transport](#transport).                                        |
 | `_internalCountriesFilter` | Required by `newCountriesCatalog()`; see its JSDoc. `{ organization, identifier, ds }`.                                             |
 | `logger`                   | Where the library's own messages go. `false` silences it, `true` reports everything — see [Logging](#logging).                      |
-| `readOnly`                 | `true` refuses every request but GET and searches, before it leaves — see [Read-only clients](#read-only-clients).                  |
+| `readOnly`                 | `true` refuses every request but GET, HEAD and searches, before it leaves — see [Read-only clients](#read-only-clients).                  |
 
 ### Read-only clients
 
-For code that should only look, such as a dashboard widget or code written by a model, pass `readOnly: true`. GET requests and
-searches go through: every search builder, and `ogapi.Napi.post` to a `search/...` path. Anything else, North or South, is
+For code that should only look, such as a dashboard widget or code written by a model, pass `readOnly: true`. GET and HEAD requests and
+searches go through: every search builder, and `ogapi.Napi.post` to a `search/...` path. So does the File Server
+browser session, which reads and writes no data. Anything else, North or South, is
 rejected before it is sent:
 
 ```js
@@ -139,6 +140,7 @@ The entry point exposes 51 factories, plus `ogapi.operations`, `ogapi.alarms` an
 - **Scheduling** — pipelines, REST requests, image executions and their history.
 - **Bulk** — bulk builders, bulk executions, provision processors.
 - **Security** — certificate finder and downloads.
+- **Files** — `newFileServerFinder()` and `fileServerBuilder()` read and write the File Server (see below).
 
 Filters compose:
 
@@ -148,6 +150,39 @@ const { EX } = ogapi;
 EX.and(EX.eq('provision.device.identifier', 'dev-01'), EX.like('provision.device.name', 'gateway'));
 // { and: [ { eq: { 'provision.device.identifier': 'dev-01' } }, { like: { … } } ] }
 ```
+
+### The File Server
+
+The files of each organization live in the File Server, by section (`shared`, `ai`, `lib-fe`, `lib-be`), next to the
+caller's Data Lab folder and the global spaces common to every organization. Choose the space, then pass the path, with `/`
+between folders. Reads go through `newFileServerFinder()`, writes through `fileServerBuilder()`:
+
+```js
+const files = ogapi.fileServerBuilder().inOrganization('my-organization', 'shared');
+await files.upload('reports/2026/q3.csv', 'month,total\n7,120\n', 'text/csv'); // 409 if it exists: replace() overwrites
+await files.copy('reports/2026/q3.csv', { space: 'lab', path: 'data/q3.csv' });
+
+const finder = ogapi.newFileServerFinder().inOrganization('my-organization', 'shared');
+const { data: listing } = await finder.withSort('modified', 'desc').findFolder('reports/2026');
+listing.entries; // [ { name: 'q3.csv', type: 'file', size: 18, modified: '…' } ]
+const { data: bytes } = await finder.download('reports/2026/q3.csv'); // a Buffer in Node, a Blob in a browser
+```
+
+`inLab()` and `inGlobal(section)` pick the other spaces. Uploads take a string, a Blob or File, or bytes, and the
+client's `timeout` applies unless you set `withTimeout(ms)`, which a large file usually needs.
+
+In a browser, what loads by itself (an `img`, a JavaScript module) cannot carry the token. Open a session first: the
+server answers with an `fs_session` cookie, which expires with the token, and the URLs of `urlOf` then work on their own.
+It needs the `jwt` option, since an API key is never kept in a cookie; after `setCredentials({ jwt })`, open it again.
+
+```js
+await ogapi.fileServerBuilder().openSession();
+img.src = ogapi.newFileServerFinder().inOrganization('my-organization', 'shared').urlOf('logos/acme.png');
+// …
+await ogapi.fileServerBuilder().closeSession();
+```
+
+Load modules with `<script type="module" crossorigin="use-credentials">`: a cross-origin `import()` does not send the cookie.
 
 ### The South API
 
