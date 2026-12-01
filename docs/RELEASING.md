@@ -80,19 +80,14 @@ The GitHub release, with `api-model.json` attached, appears under
 | Release fails at *Publish* with "cannot publish over the previously published version" | That version is already on npm | Bump to the next patch and release that. npm versions are never reused |
 | Publish passed, *Create the GitHub release* failed | npm already has the package | Do **not** retag. Create the release by hand: `gh release create vX.Y.Z --generate-notes build/api-model.json` after `yarn apidoc:model` |
 | `git merge --ff-only develop` refuses | `master` and `develop` have diverged | Ask before touching `master`; do not merge or force-push it on your own |
-| Release fails at *Publish* with `E404 Not Found - PUT https://registry.npmjs.org/opengate-js` | npm did not accept the workflow's identity: the trusted publisher on npmjs.com is missing or names a different repository or workflow file | Fix the trusted publisher (see below), then `gh run rerun <run-id>`. Nothing was published, so the tag stays |
+| Release fails at *Publish* with `E404 Not Found - PUT https://registry.npmjs.org/opengate-js` | `NPM_TOKEN` has expired: npm caps granular write tokens at 90 days, and answers an invalid token with 404, not 401 | Renew the token (below), then `gh run rerun <run-id>`. Nothing was published, so the tag stays |
+| Release fails at *Publish* with `E403 … Two-factor authentication or granular access token with bypass 2fa enabled is required` | The token was created without "Bypass two-factor authentication" | Create another token with that option; it cannot be added to an existing one |
 
-## How the workflow authenticates
+The workflow needs the `NPM_TOKEN` repository secret: a **granular** npm access token with read and
+write on `opengate-js` and **"Bypass two-factor authentication"** enabled, created by the package's
+maintainer account. It expires after at most 90 days, so put the expiry date in the calendar when you
+set it. To renew it, store the new token in KeePass and pipe it into the secret without printing it:
 
-There is no npm token. The workflow publishes through npm
-[trusted publishing](https://docs.npmjs.com/trusted-publishers): GitHub Actions hands npm an OIDC
-identity for this run (`id-token: write`), and npm exchanges it for a credential that lives only for
-that publish. Provenance comes with it.
-
-It depends on the package's trusted publisher on npmjs.com (*opengate-js → Settings → Trusted
-Publisher*): GitHub Actions, organisation `amplia-iiot`, repository `opengate-js`, workflow
-`release.yml`. **Renaming `release.yml` or moving the repository breaks publishing** until that entry
-is updated to match.
-
-Until December 2026 it used an `NPM_TOKEN` secret. Granular write tokens expire after at most 90 days,
-and when one did, 16.6.0 failed to publish with a 404 that says nothing about expiry.
+```bash
+kpx get amplia/github/npm-github-token -n | gh secret set NPM_TOKEN --repo amplia-iiot/opengate-js
+```
