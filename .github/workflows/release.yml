@@ -8,28 +8,27 @@ on:
 
 permissions:
   contents: write # to create the GitHub release
-  id-token: write # to sign the package with npm provenance
+  # npm trusted publishing: npm exchanges this workflow's OIDC identity for a short-lived publish
+  # credential, so there is no long-lived token to expire (the last one died at npm's 90-day cap
+  # and took 16.6.0 down with it). The package's trusted publisher on npmjs.com must name exactly
+  # amplia-iiot/opengate-js and release.yml, or the publish fails with a 404.
+  id-token: write
 
 jobs:
   publish:
     name: Publish to npm
     runs-on: ubuntu-latest
 
-    # setup-node@v7 writes the .npmrc for `registry-url` *before* it restores the yarn cache, and
-    # the yarn invocation behind that cache reads the file. With the token scoped to the publish
-    # step alone, yarn found `${NODE_AUTH_TOKEN}` unexpanded and the job died with "Failed to
-    # replace env in config" — 11 seconds in, long before the publish. Job-level scope fixes it.
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
     steps:
       - uses: actions/checkout@v7
 
+      # No `registry-url`: it makes setup-node write an .npmrc reading ${NODE_AUTH_TOKEN}, and the
+      # yarn behind the cache restore dies on it when that variable is unset ("Failed to replace
+      # env in config"). Trusted publishing needs no .npmrc; npm's default registry is the one.
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: yarn
-          registry-url: https://registry.npmjs.org
 
       - run: corepack enable
 
@@ -56,6 +55,11 @@ jobs:
 
       - name: Build the API model
         run: yarn apidoc:model
+
+      # Trusted publishing needs npm >= 11.5.1; Node 22 bundles npm 10. Only the publisher is
+      # upgraded, so lint and tests above keep running on the same toolchain as ci.yml.
+      - name: Upgrade npm for trusted publishing
+        run: npm install -g npm@^11.5.1
 
       # prepare builds dist/ and regenerates types/ from src/, so the tarball can only ever contain
       # a bundle compiled from the very commit being tagged. dist/ is not in the repository at all

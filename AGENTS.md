@@ -64,7 +64,7 @@
 - The flow is feature branch -> pull request -> green `develop` -> fast-forward `master` -> tag on `master`. Releases are cut from `master`; `develop` is where a change is proven.
 - `master` is only ever fast-forwarded (`git merge --ff-only develop`). A commit landing on `master` alone makes the branches diverge and every later release a manual merge.
 - Publishing to npm is triggered solely by pushing a `vX.Y.Z` tag, which must match `package.json`. See `.github/workflows/release.yml`; it fires on any `v*` tag regardless of branch, so the discipline above is a convention the tooling does not enforce.
-- The workflow needs the `NPM_TOKEN` repository secret.
+- The workflow publishes through npm trusted publishing (OIDC), with no token. The trusted publisher on npmjs.com names `release.yml`: do not rename it without updating that entry.
 
 ## Security & Configuration Tips
 
