@@ -551,7 +551,7 @@ There is no `bower.json` any more, despite the name of the browser bundle.
 
 `.github/workflows/release.yml` refuses to continue if the tag and `package.json` disagree, then lints, tests, regenerates the declarations through `prepare`, publishes with [provenance](https://docs.npmjs.com/generating-provenance-statements), and opens a GitHub release carrying `api-model.json`. It fires on any `v*` tag, whatever branch it sits on — the discipline above is what keeps that meaningful.
 
-It needs one repository secret, `NPM_TOKEN`: an npm automation token with publish rights.
+It needs no npm token: it publishes through npm [trusted publishing](https://docs.npmjs.com/trusted-publishers), which trusts this repository's `release.yml` by name. Renaming that file breaks publishing; see [docs/RELEASING.md](docs/RELEASING.md#how-the-workflow-authenticates).
 
 ## Contributing
 
