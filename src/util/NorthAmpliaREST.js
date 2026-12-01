@@ -198,6 +198,45 @@ export default class NorthAmpliaREST {
     }
 
     /**
+     * Invoke HEAD action to url specified: the headers of the same GET, without body
+     * @param {!string} url - url to execute HEAD
+     * @param {number} timeout - timeout in milliseconds
+     * @param {object} headers - headers of request
+     * @param {object} parameters - parameters of request
+     * @param {string} serviceBaseURL - base of the uri petition
+     * @return {Promise}
+     */
+    /**
+     * A request sent with the browser's credentials mode `include`, so that a cookie the service sets
+     * or removes from another origin is kept, and sent later by `img`, `script` and `fetch`. It is for
+     * opening and closing a cookie session, which reads and writes no data: a read-only client sends
+     * it too. In Node, where fetch keeps no cookies, the `set-cookie` header is in the response.
+     * @param {!string} method - POST to open, DELETE to close.
+     * @param {!string} url - url of the session
+     * @param {number} timeout - timeout in milliseconds
+     * @param {string} serviceBaseURL - base of the uri petition
+     * @return {Promise}
+     * @private
+     */
+    _sessionRequest(method, url, timeout, serviceBaseURL) {
+        const rejected = this._rejectDuplicatedBase(url, serviceBaseURL);
+        if (rejected) return rejected;
+        const _url = this._createUrl(url, undefined, serviceBaseURL);
+        logger.info(method, _url);
+        var req = new RequestSpec(method, _url).withCredentials();
+        return this._createPromiseRequest(req, null, timeout);
+    }
+
+    head(url, timeout, headers, parameters, serviceBaseURL) {
+        const rejected = this._guard('HEAD', url, serviceBaseURL);
+        if (rejected) return rejected;
+        const _url = this._createUrl(url, parameters, serviceBaseURL);
+        logger.info('HEAD', _url);
+        var req = new RequestSpec('HEAD', _url);
+        return this._createPromiseRequest(req, null, timeout, headers);
+    }
+
+    /**
      * Invoke PATCH action to url and data specified
      * @param {!string} url - url to execute PATCH
      * @param {object} data - attach data to request PATCH
@@ -277,13 +316,10 @@ export default class NorthAmpliaREST {
         logger.info('PUT', _url);
         var req = new RequestSpec('PUT', _url).send(data);
 
-        if (headers) {
-            headers['Content-Type'] = 'application/json';
-        } else {
-            headers = {
-                'Content-Type': 'application/json'
-            };
-        }
+        // JSON unless the caller names another type, as the File Server does for a raw body. The
+        // caller's object is not modified.
+        const callerSetType = Object.keys(headers || {}).some(key => key.toLowerCase() === 'content-type' && headers[key] !== undefined);
+        if (!callerSetType) headers = Object.assign({}, headers, { 'Content-Type': 'application/json' });
 
         return this._createPromiseRequest(req, null, timeout, headers);
     }
@@ -451,14 +487,14 @@ export default class NorthAmpliaREST {
     }
 
     /**
-     * With `readOnly`, everything but GET and search POSTs is refused before it leaves: the search
+     * With `readOnly`, everything but GET, HEAD and search POSTs is refused before it leaves: the search
      * builders, and a free `post` to a `search/...` path. It guards against mistakes, not against
      * code that holds the client and means harm -- `_searchPost` and `fetch` are one call away. The
      * server, or a proxy in front of it, remains the boundary.
      * @return {Promise|null}
      */
     _rejectWrite(method, url) {
-        if (!this._options.readOnly || method === 'GET') return null;
+        if (!this._options.readOnly || method === 'GET' || method === 'HEAD') return null;
         const isSearch = this._searchIntent || (typeof url === 'string' && /^\/*search\//.test(url));
         if (method === 'POST' && isSearch) return null;
 

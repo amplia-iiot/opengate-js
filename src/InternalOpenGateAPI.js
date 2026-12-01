@@ -162,6 +162,8 @@ import OrganizationPlans from './plan/OrganizationPlans';
 import DevicePlans from './plan/DevicePlans';
 import OrganizationPlansFinder from './plan/OrganizationPlansFinder';
 import DevicePlansFinder from './plan/DevicePlansFinder';
+import FileServerFinder from './fileServer/FileServerFinder';
+import FileServer from './fileServer/FileServer';
 
 /**
  * Registers the `hooks.beforeStart` callback, which is called with the request just before it
@@ -197,7 +199,7 @@ const CREDENTIALS = ['apiKey', 'jwt'];
  * @property {object} [mocks] - Routes answered locally instead of calling OpenGate, keyed by verb and path.
  * @property {boolean|{debug?: Function, info?: Function, warn?: Function, error?: Function}} [logger] - Where the
  * library's own messages go: `false` silences it, `true` reports everything, or your own logger.
- * @property {boolean} [readOnly] - Refuse every request but GET and searches before it is sent.
+ * @property {boolean} [readOnly] - Refuse every request but GET, HEAD and searches before it is sent.
  * @property {{organization: string, identifier: string, ds: string}} [_internalCountriesFilter] - Required by
  * `newCountriesCatalog()`.
  * @property {string} [port] - Ignored. Kept so code that passes it still type-checks.
@@ -1493,5 +1495,25 @@ export default class InternalOpenGateAPI {
      */
     devicePlansBuilder(organization) {
         return new DevicePlans(this, organization);
+    }
+
+    /**
+     * This returns a util to read the File Server: list folders, download files and folders, read metadata
+     * @example
+     *  ogapi.newFileServerFinder().inOrganization('my-org', 'shared').findFolder('reports')
+     * @return {FileServerFinder}
+     */
+    newFileServerFinder() {
+        return new FileServerFinder(this);
+    }
+
+    /**
+     * This returns a util to write in the File Server: upload, replace, create folders, extract, delete, move and copy
+     * @example
+     *  ogapi.fileServerBuilder().inLab().upload('notes/plan.txt', 'text')
+     * @return {FileServer}
+     */
+    fileServerBuilder() {
+        return new FileServer(this);
     }
 }
