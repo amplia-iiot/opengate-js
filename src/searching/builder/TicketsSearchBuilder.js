@@ -21,7 +21,7 @@ export default class TicketsSearchBuilder extends SearchBuilder {
      * The response will only have a summary information
      * @example
      *	ogapi.ticketsSearchBuilder().summary()
-     * @return {TicketsSearchBuilder}
+     * @return {this}
      */
     summary() {
         this._url = this._url + '/summary';
@@ -33,7 +33,7 @@ export default class TicketsSearchBuilder extends SearchBuilder {
      * The search request will have this group by
      * @example
      * @param {!(object)} group
-     * @return {SearchBuilder}
+     * @return {this}
      */
     group(group) {
         this._builderParams.group = group || {};
@@ -51,7 +51,7 @@ export default class TicketsSearchBuilder extends SearchBuilder {
      *      {"name": "provision.ticket.name","fields": [{"field": "value","alias": "identifier"}]}]
      *   }) //Custom select
      * @param {!(SelectBuilder|object)} select
-     * @return {SearchBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select;
@@ -62,7 +62,7 @@ export default class TicketsSearchBuilder extends SearchBuilder {
      * The response will return a flattened response
      * @example
      *	ogapi.ticketsSearchBuilder().flattened()
-     * @return {TicketsSearchBuilder}
+     * @return {this}
      */
     flattened() {
         this._urlParams.flattened = true;
@@ -74,7 +74,7 @@ export default class TicketsSearchBuilder extends SearchBuilder {
      * The response will return a response without sorted
      * @example
      *	ogapi.ticketsSearchBuilder().disableDefaultSorted()
-     * @return {TicketsSearchBuilder}
+     * @return {this}
      */
     disableDefaultSorted() {
         this._urlParams.defaultSorted = false;

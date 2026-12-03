@@ -40,7 +40,7 @@ export default class TimeserieDatasetBuilder extends SearchBuilder {
     /**
      * The search request will have
      * @param {object} select
-     * @return {TimeserieDatasetBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select || {};

@@ -46,7 +46,7 @@ export default class FieldsDefinitionSearchBuilder extends SearchBuilder {
      *  ogapi.fieldsDefinitionSearchBuilder().withType('string').build()
      * @param {!string} fieldDefinitionType - specific type
      * @throws {Error} throw error when type is not typeof string
-     * @return {fieldsDefinitionSearchBuilder}
+     * @return {this}
      */
     withType(fieldDefinitionType) {
         if (typeof fieldDefinitionType !== 'string') {

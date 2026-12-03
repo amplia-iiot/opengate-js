@@ -22,7 +22,7 @@ export default class TimeserieSearchBuilder extends SearchBuilder {
      * The search request will have this group by
      * @example
      * @param {!(object)} group
-     * @return {TimeserieSearchBuilder}
+     * @return {this}
      */
     group(group) {
         this._builderParams.group = group || {};
@@ -33,7 +33,7 @@ export default class TimeserieSearchBuilder extends SearchBuilder {
      * The search request will use this sort
      * @example
      * @param {!(string)} sort
-     * @return {TimeserieSearchBuilder}
+     * @return {this}
      */
     sort(sort) {
         this._builderParams.sort = sort || undefined;
@@ -51,7 +51,7 @@ export default class TimeserieSearchBuilder extends SearchBuilder {
      *      {"name": "Temperature","fields": [{"field": "value","alias": "identifier"}]}]
      *   }) //Custom select
      * @param {!(SelectBuilder|object)} select
-     * @return {TimeserieSearchBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select || [];

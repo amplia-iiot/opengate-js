@@ -43,7 +43,7 @@ export default class AllowedResourceTypeSearchBuilder extends SearchBuilder {
      *  ogapi.AllowedResourceTypeSearchBuilder().withType('device').build()
      * @param {!string} type - type to searcg
      * @throws {Error} throw error when type is not typeof string
-     * @return {AllowedResourceTypeSearchBuilder}
+     * @return {this}
      */
     withType(type) {
         if (typeof type !== 'string') {

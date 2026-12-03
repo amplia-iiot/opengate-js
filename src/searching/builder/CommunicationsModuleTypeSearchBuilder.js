@@ -46,7 +46,7 @@ export default class CommunicationsModuleTypeSearchBuilder extends SearchBuilder
      *  ogapi.communicationsModuleTypeSearchBuilder().withType('GENERIC').build()
      * @param {!string} communicationsModuleType - specific type
      * @throws {Error} throw error when type is not typeof string
-     * @return {CommunicationsModuleTypeSearchBuilder}
+     * @return {this}
      */
     withType(communicationsModuleType) {
         if (typeof communicationsModuleType !== 'string') {

@@ -351,6 +351,17 @@ const ogapi = new OpenGateAPI(options);
 
 Keys the type does not list are still accepted, so code that passed extra options keeps compiling.
 
+Chained builder methods keep the builder's own type, so methods that only one builder has stay available
+after the inherited ones:
+
+```ts
+ogapi.entitiesSearchBuilder().filter({}).flattened().limit(10).build();
+```
+
+When you add a chainable method, document it with `@return {this}`, not with the class name. The class
+name collapses the type to that class for every subclass. A regression test
+(`test/unit/regressions/search-builder-chain-types.test.js`) compiles chains like this one.
+
 ## Documentation
 
 The published reference lives at **[documentation.opengate.es/libs/ogapi-docs](https://documentation.opengate.es/libs/ogapi-docs/index.html)**, and it is generated from this repository: the reference documentation **is** the JSDoc in `src/`. `tools/apidoc` turns it into a neutral API model and into the `.d.ts` files, so a wording fix belongs in `src/` and never downstream — see [tools/apidoc/README.md](tools/apidoc/README.md).

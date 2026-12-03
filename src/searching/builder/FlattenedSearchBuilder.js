@@ -24,7 +24,7 @@ export default class FlattenedSearchBuilder extends SearchBuilder {
      * The response will return a flattened response
      * @example
      *	ogapi.entitiesSearchBuilder().flattened()
-     * @return {FlattenedSearchBuilder}
+     * @return {this}
      */
     flattened() {
         this._urlParams.flattened = true;

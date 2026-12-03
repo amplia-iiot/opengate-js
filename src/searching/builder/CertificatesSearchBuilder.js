@@ -22,7 +22,7 @@ export default class CertificatesSearchBuilder extends SearchBuilder {
     /**
      *  The search result will have all certificates which can be assignable to some device
      *  ogapi.certificatesSearchBuilder().assignable()
-     * @return {CertificatesSearchBuilder}
+     * @return {this}
      */
     assignable() {
         this._assignable = true;
@@ -33,7 +33,7 @@ export default class CertificatesSearchBuilder extends SearchBuilder {
      * The search result will have all certificates which can be administered by the user
      * @example
      *  ogapi.certificatesSearchBuilder().administrable()
-     * @return {CertificatesSearchBuilder}
+     * @return {this}
      **/
     administrable() {
         this._assignable = false;
@@ -46,7 +46,7 @@ export default class CertificatesSearchBuilder extends SearchBuilder {
      *  ogapi.certificatesSearchBuilder().withFetch(true)
      * @param {!flag} flag
      * @throws {Error} throw error when flag is not a number
-     * @return {CertificatesSearchBuilder}
+     * @return {this}
      */
     withFetch(flag) {
         if (flag === true || flag === false) {

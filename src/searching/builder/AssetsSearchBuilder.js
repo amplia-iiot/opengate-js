@@ -22,7 +22,7 @@ export default class AssetsSearchBuilder extends PreFilteredSearchBuilder {
      * The response will only have a summary information
      * @example
      *	ogapi.assetsSearchBuilder().summary()
-     * @return {AssetsSearchBuilder}
+     * @return {this}
      */
     summary() {
         this._url = this._url + '/summary';
@@ -60,7 +60,7 @@ export default class AssetsSearchBuilder extends PreFilteredSearchBuilder {
      * The search request will have this group by
      * @example
      * @param {!(object)} group
-     * @return {AssetsSearchBuilder}
+     * @return {this}
      */
     group(group) {
         this._builderParams.group = group || {};
@@ -100,7 +100,7 @@ export default class AssetsSearchBuilder extends PreFilteredSearchBuilder {
      *      {"name": "device.temperature.value","fields": [{"field": "value","alias": "identifier"}]}]
      *   }) //Custom select
      * @param {!(SelectBuilder|object)} select
-     * @return {AssetsSearchBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select || undefined;
