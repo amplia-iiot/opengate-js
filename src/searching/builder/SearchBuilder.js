@@ -72,7 +72,7 @@ export default class SearchBuilder {
      * @example
      *  ogapi.subscriptionsSearchBuilder().withTimeout(2000)
      * @param {number} ms - timeout in milliseconds
-     * @return {SearchBuilder}
+     * @return {this}
      */
     withTimeout(ms = 2000) {
         if (typeof ms !== 'number') throw new Error('Parameter ms must be a number');
@@ -90,7 +90,7 @@ export default class SearchBuilder {
      *       {"and": [{"like": {"entityId": "0000000000000001"}}]}
      *  ) // Custom filter
      * @param {!(FilterBuilder|object)} filter
-     * @return {SearchBuilder}
+     * @return {this}
      */
     filter(filter) {
         this._builderParams.filter = filter || {};
@@ -102,7 +102,7 @@ export default class SearchBuilder {
      * @example
      *  ogapi.subscriptionsSearchBuilder().addSortAscendingBy('prov.customid') // Order by prov.customid Ascending  
      * @param {!string} filterField - This field must be allowed into the specific resource
-     * @return {SearchBuilder}
+     * @return {this}
      */
     addSortAscendingBy(filterField) {
         const ASC = 'ASCENDING';
@@ -114,7 +114,7 @@ export default class SearchBuilder {
      * @example
      *  ogapi.devicesSearchBuilder().addSortDescendingBy('prov.customid') // Order by prov.customid Descending
      * @param {!string} filterField - This field must be allowed into the specific resource
-     * @return {SearchBuilder}
+     * @return {this}
      */
     addSortDescendingBy(filterField) {
         const DESC = 'DESCENDING';
@@ -128,7 +128,7 @@ export default class SearchBuilder {
      *  ogapi.devicesSearchBuilder().addSortBy('prov.customid','DESCENDING') // Order by prov.customid Descending
      * @param {!string} filterField - This field must be allowed into the specific resource
      * @param {!string} typeSort
-     * @return {SearchBuilder}
+     * @return {this}
      */
     addSortBy(filterField, typeSort) {
         if (filterField && typeSort) {
@@ -163,7 +163,7 @@ export default class SearchBuilder {
      *  ogapi.subscriptionsSearchBuilder().removeSortBy('prov.customid') // Remove order by prov.customid
      *  ogapi.subscriptionsSearchBuilder().removeSortBy() // Remove all order by parameters
      * @param {string} filterField - This field must be allowed into the specific resource
-     * @return {SearchBuilder}
+     * @return {this}
      */
     removeSortBy(filterField) {
         if (!filterField) {
@@ -190,7 +190,7 @@ export default class SearchBuilder {
      *  ogapi.subscribersSearchBuilder().limit(25,50) //With offset value 50
      * @param {!number} size - Defined the number of elements on response
      * @param {number} [start=0] - Defined the offset on response
-     * @return {SearchBuilder}
+     * @return {this}
      */
     limit(size, start = LIMIT_START_DEF_VALUE) {
         if (typeof size !== 'number') throw new Error('size parameter must be a number');

@@ -128,7 +128,7 @@ export default class BasicTypesSearchBuilder {
      * @example
      *  ogapi.basicTypesSearchBuilder().withPath('string').build()
      * @param {!string} path - jsonSchemaPath
-     * @return {BasicTypesSearchBuilder}
+     * @return {this}
      */
     withPath(path) {
         this.path = path;
@@ -142,7 +142,7 @@ export default class BasicTypesSearchBuilder {
      * @example
      *  ogapi.basicTypesSearchBuilder().withPublicParameters(true).build()
      * @param {!boolean} publicParameters - boolean
-     * @return {BasicTypesSearchBuilder}
+     * @return {this}
      */
     withPublicParameters(publicParameters) {
         this.publicParameters = publicParameters;

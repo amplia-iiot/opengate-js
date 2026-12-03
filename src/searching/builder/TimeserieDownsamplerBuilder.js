@@ -24,7 +24,7 @@ export default class TimeserieDownsamplerBuilder extends SearchBuilder {
     /**
      * The search request will have this select
      * @param {object} select
-     * @return {TimeserieDownsamplerBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select || {};
@@ -34,7 +34,7 @@ export default class TimeserieDownsamplerBuilder extends SearchBuilder {
     /**
      * The start time for the downsampling
      * @param {string} start
-     * @return {TimeserieDownsamplerBuilder}
+     * @return {this}
      */
     start(start) {
         checkType._checkISODateTime(start, 'start');
@@ -50,7 +50,7 @@ export default class TimeserieDownsamplerBuilder extends SearchBuilder {
     /**
      * The bucket for the downsampling (must be higher than the time series bucket)
      * @param {number} bucketTime
-     * @return {TimeserieDownsamplerBuilder}
+     * @return {this}
      */
     bucketTime(bucketTime) {
         checkType._checkNumber(bucketTime, 'bucketTime');

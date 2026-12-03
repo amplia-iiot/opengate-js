@@ -28,7 +28,7 @@ export default class EntitiesSearchBuilder extends SearchWithSummaryBuilder {
      * The response will return a flattened response
      * @example
      *	ogapi.entitiesSearchBuilder().flattened()
-     * @return {EntitiesSearchBuilder}
+     * @return {this}
      */
     flattened() {
         this._urlParams.flattened = true;
@@ -39,7 +39,7 @@ export default class EntitiesSearchBuilder extends SearchWithSummaryBuilder {
      * The response will return a response without sorted
      * @example
      *	ogapi.entitiesSearchBuilder().disableDefaultSorted()
-     * @return {EntitiesSearchBuilder}
+     * @return {this}
      */
     disableDefaultSorted() {
         this._urlParams.defaultSorted = false;
@@ -50,7 +50,7 @@ export default class EntitiesSearchBuilder extends SearchWithSummaryBuilder {
      * The response will return a response by applying the filter with likes case-no-sensitive
      * @example
      *	ogapi.entitiesSearchBuilder().disableCaseSensitive()
-     * @return {EntitiesSearchBuilder}
+     * @return {this}
      */
     disableCaseSensitive(flag) {
         this._urlParams.caseSensitive = flag ? flag : false;
@@ -61,7 +61,7 @@ export default class EntitiesSearchBuilder extends SearchWithSummaryBuilder {
      * The response will return a response by deleteing the parameters with likes case-no-sensitive
      * @example
      *	ogapi.entitiesSearchBuilder().disableCaseSensitive()
-     * @return {EntitiesSearchBuilder}
+     * @return {this}
      */
     removeCaseSensitive() {
         if (this._urlParams) delete this._urlParams.caseSensitive;
@@ -82,7 +82,7 @@ export default class EntitiesSearchBuilder extends SearchWithSummaryBuilder {
      * The search request will have this group by
      * @example
      * @param {!(object)} group
-     * @return {EntitiesSearchBuilder}
+     * @return {this}
      */
     group(group) {
         this._builderParams.group = group || {};
@@ -100,7 +100,7 @@ export default class EntitiesSearchBuilder extends SearchWithSummaryBuilder {
      *      {"name": "device.temperature.value","fields": [{"field": "value","alias": "identifier"}]}]
      *   }) //Custom select
      * @param {!(SelectBuilder|object)} select
-     * @return {EntitiesSearchBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select || [];

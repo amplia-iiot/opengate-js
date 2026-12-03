@@ -21,7 +21,7 @@ export default class DevicesSearchBuilder extends PreFilteredSearchBuilder {
      * The response will only have a summary information
      * @example
      *	ogapi.devicesSearchBuilder().summary()
-     * @return {DevicesSearchBuilder}
+     * @return {this}
      */
     summary() {
         this._url = this._url + '/summary';
@@ -59,7 +59,7 @@ export default class DevicesSearchBuilder extends PreFilteredSearchBuilder {
      * The search request will have this group by
      * @example
      * @param {!(object)} group
-     * @return {DevicesSearchBuilder}
+     * @return {this}
      */
     group(group) {
         this._builderParams.group = group || {};

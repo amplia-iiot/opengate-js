@@ -45,7 +45,7 @@ export default class UserProfilesSearchBuilder extends SearchBuilder {
      *  ogapi.userProfileSearchBuilder().withId('myId').build()
      * @param {!string} userProfileId - user profile id
      * @throws {Error} throw error when user profile id is not typeof string
-     * @return {userProfileSearchBuilder}
+     * @return {this}
      */
     withId(userProfileId) {
         if (typeof userProfileId !== 'string') {
