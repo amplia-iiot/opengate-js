@@ -292,6 +292,10 @@ await builder
     .create();
 ```
 
+The identifier is the one field checked before sending, because the entity's URL is built from it:
+without it `create()` throws an `Error` with message `OGAPI_ENTITY_KEY_REQUIRED` and
+`parameter: 'provision.device.identifier'`, as `update()` and `delete()` already did.
+
 `with()` warns and ignores a datastream the organization does not allow, so check the name if a value
 does not arrive. `ogapi.newDevicePlansFinder().findByOrganization(org)` lists the valid plans.
 
