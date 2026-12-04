@@ -64,7 +64,7 @@ function _encodeQueryValue(value) {
 export default class NorthAmpliaREST {
     /**
      * Constructor of the REST API client.
-     * @param {{ url: string,port: string,version: string,apiKey: string,JTW: string}} _options - this is configuration about Opengate North API.
+     * @param {{ url: string,port: string,version: string,apiKey: string,jwt: string}} _options - this is configuration about Opengate North API.
      * @param {function} backend - this is a backend selected to manage a request to Opengate North API.
      */
     constructor(_options, headers) {

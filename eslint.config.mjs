@@ -27,7 +27,6 @@ export default [
             'coverage/**',
             'target/**',
             'html-report/**',
-            'ogapi-docs/**',
             // Legacy browser mocha specs, dead since 2021 and superseded by test/unit.
             'test/client/**',
             'src/util/searchingFields/source-precompiled/**',
