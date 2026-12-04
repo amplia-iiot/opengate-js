@@ -65,7 +65,7 @@ export default class NorthAmpliaREST {
     /**
      * Constructor of the REST API client.
      * @param {{ url: string,port: string,version: string,apiKey: string,jwt: string}} _options - this is configuration about Opengate North API.
-     * @param {function} backend - this is a backend selected to manage a request to Opengate North API.
+     * @param {object} [headers] - headers sent with every request
      */
     constructor(_options, headers) {
         this._options = _.merge({}, this.default(), _options);
@@ -198,15 +198,6 @@ export default class NorthAmpliaREST {
     }
 
     /**
-     * Invoke HEAD action to url specified: the headers of the same GET, without body
-     * @param {!string} url - url to execute HEAD
-     * @param {number} timeout - timeout in milliseconds
-     * @param {object} headers - headers of request
-     * @param {object} parameters - parameters of request
-     * @param {string} serviceBaseURL - base of the uri petition
-     * @return {Promise}
-     */
-    /**
      * A request sent with the browser's credentials mode `include`, so that a cookie the service sets
      * or removes from another origin is kept, and sent later by `img`, `script` and `fetch`. It is for
      * opening and closing a cookie session, which reads and writes no data: a read-only client sends
@@ -227,6 +218,15 @@ export default class NorthAmpliaREST {
         return this._createPromiseRequest(req, null, timeout);
     }
 
+    /**
+     * Invoke HEAD action to url specified: the headers of the same GET, without body
+     * @param {!string} url - url to execute HEAD
+     * @param {number} timeout - timeout in milliseconds
+     * @param {object} headers - headers of request
+     * @param {object} parameters - parameters of request
+     * @param {string} serviceBaseURL - base of the uri petition
+     * @return {Promise}
+     */
     head(url, timeout, headers, parameters, serviceBaseURL) {
         const rejected = this._guard('HEAD', url, serviceBaseURL);
         if (rejected) return rejected;

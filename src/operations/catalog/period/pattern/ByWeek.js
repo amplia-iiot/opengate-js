@@ -7,8 +7,9 @@ export default class ByWeek extends ByGeneric {
      * Constructor
      * @param {!BaseOperationBuilder} parent - this is a operationBaseBuilder.
      * @param {!Date} date - Date when operation will be executed
-     * @param {string} periodicityName - Name associated to periodicity
-     * @param {!number or Date} end - When periodicity ends. By repetitions or by date
+     * @param {string} name - Name associated to periodicity
+     * @param {number|Date} end - When periodicity ends. By repetitions or by date
+     * @param {string} [description] - Description associated to periodicity
      */
     constructor(parent, date, name, end, description) {
         super(parent, date, name, end, description);

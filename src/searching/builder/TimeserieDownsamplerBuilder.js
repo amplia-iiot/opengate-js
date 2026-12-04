@@ -15,6 +15,9 @@ export const interpolationTypes = ['ZERO', 'LAST', 'LINEAR', 'NONE'];
 export default class TimeserieDownsamplerBuilder extends SearchBuilder {
     /**
      *	@param {!InternalOpenGateAPI} parent - Instance of our InternalOpenGateAPI
+     *	@param {!string} organization - organization the timeserie belongs to
+     *	@param {!string} timeserie - identifier of the timeserie
+     *	@param {!string} entityId - identifier of the entity whose data is downsampled
      */
     constructor(parent, organization, timeserie, entityId) {
         super(parent, {}, null);

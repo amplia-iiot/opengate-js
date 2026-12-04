@@ -11,7 +11,7 @@ export default class GenericFinder {
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
      * @param {string} source - Relative url where is located the resource.
-     * @param {string} reponseJsonData - Relative url where is located the resource. Can be null
+     * @param {string} entity - key of the found element in the response body. Can be null
      * @param {string} error_not_found - String error which will be thrown on not_found error.
      * @param {string} serviceBaseURL - base of the uri petition
      */

@@ -11,11 +11,11 @@ export default class SearchWithoutLimit extends BaseSearch {
      * @param {!InternalOpenGateAPI} ogapi - this is configuration about Opengate North API.
      * @param {!string} url - this define a specific resource to make the search
      * @param {object} filter - this is the filter
-     * @param {object} limit - this is the pagination about the search
      * @param {object} sort - this defined parameters to order the result of search
      * @param {object} group
      * @param {object} select
-     * @param {nubmer} timeout
+     * @param {number} timeout - timeout in milliseconds
+     * @param {object} [urlParams] - query parameters added to the request url
      */
     constructor(ogapi, url, filter, sort, group, select, timeout, urlParams) {
         super(ogapi, 'search' + url, timeout);

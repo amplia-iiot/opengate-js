@@ -10,6 +10,7 @@ const BASE_URL = '/operations/history';
 export default class ExecutionsHistorySearchBuilder extends SearchWithSummaryBuilder {
     /**
      *	@param {!InternalOpenGateAPI} parent - Instance of our InternalOpenGateAPI
+     *	@param {FieldFinder} [fieldFinder] - finds the searchable fields of the resource
      */
     constructor(parent, fieldFinder = new FieldFinder(parent, '/operations/history')) {
         super(parent, {}, fieldFinder);

@@ -12,6 +12,8 @@ export const BASE_URL = 'datasets';
 export default class DatasetSearchBuilder extends SearchBuilder {
     /**
      *	@param {!InternalOpenGateAPI} parent - Instance of our InternalOpenGateAPI
+     *	@param {!string} organization - organization the dataset belongs to
+     *	@param {!string} dataset - identifier of the dataset
      */
     constructor(parent, organization, dataset) {
         super(parent, {}, new FieldFinder(parent, BASE_URL, { organization: organization, dataset: dataset }));

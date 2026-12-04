@@ -12,6 +12,9 @@ export const TOKEN_URL = '$_token';
 export default class DatasetEntitiesSearchBuilder extends SearchWithSummaryBuilder {
     /**
      *	@param {!InternalOpenGateAPI} parent - Instance of our InternalOpenGateAPI
+     *	@param {!string} organization - organization the dataset belongs to
+     *	@param {!string} dataset - identifier of the dataset
+     *	@param {FieldFinder} [fieldFinder] - finds the searchable fields of the resource
      */
     constructor(parent, organization, dataset, fieldFinder = new FieldFinder(parent, '/entities')) {
         super(

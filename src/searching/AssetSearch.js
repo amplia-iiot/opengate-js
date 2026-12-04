@@ -15,6 +15,9 @@ export default class AssetSearch extends Search {
      * @param {object} limit - this is the pagination about the search
      * @param {object} sort - this defined parameters to order the result of search
      * @param {object} group - this defined the group by
+     * @param {object} [select] - fields to retrieve
+     * @param {number} [timeout] - timeout in milliseconds
+     * @param {object} [urlParams] - query parameters added to the request url
      */
     constructor(ogapi, url, filter, limit, sort, group, select, timeout, urlParams) {
         super(ogapi, url, filter, limit, sort, group, select, timeout, urlParams);

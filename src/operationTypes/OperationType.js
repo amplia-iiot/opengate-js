@@ -10,6 +10,9 @@ export default class OperationType extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} organization - organization the operation type belongs to
+     * @param {string} [nameForUpdate] - current name of the operation type, only to update one
+     * @param {object} [operationTypeObj] - its current values, loaded into the builder when updating
      */
     constructor(ogapi, organization, nameForUpdate, operationTypeObj) {
         super(ogapi, '/organizations');

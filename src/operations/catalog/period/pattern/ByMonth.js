@@ -7,7 +7,8 @@ export default class ByMonth extends ByGeneric {
      * @param {!Date} date - Date when operation will be executed
      * @param {string} periodicityName - Name associated to periodicity
      * @param {!array} months - Months on will be execute the operation
-     * @param {!number or Date} end - When periodicity ends. By repetitions or by date
+     * @param {number|Date} end - When periodicity ends. By repetitions or by date
+     * @param {string} [description] - Description associated to periodicity
      */
     constructor(parent, date, periodicityName, months, end, description) {
         super(parent, date, periodicityName, end, description);

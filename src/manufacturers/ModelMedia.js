@@ -13,6 +13,8 @@ export default class ModelMedia extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} manufacturer - identifier of the manufacturer
+     * @param {!string} modelId - identifier of the model
      */
     constructor(ogapi, manufacturer, modelId) {
         super(ogapi, MANUFACTURERS_RESOURCE + '/' + manufacturer + MODELS_RESOURCE + '/' + modelId + '/media', undefined, ['identifier']);

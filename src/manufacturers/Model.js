@@ -14,6 +14,7 @@ export default class Models extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} manufacturer - identifier of the manufacturer whose models are managed
      */
     constructor(ogapi, manufacturer) {
         super(ogapi, MANUFACTURERS_RESOURCE, undefined, ['name']);
