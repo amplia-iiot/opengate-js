@@ -44,6 +44,28 @@ try {
 ```
 
 Note that a rejection is a plain object today, not an `Error`. That is a known wart, on the list for the next major version.
+It does carry a readable `message` and `toString()`, such as `HTTP 400: <the platform's first error>`, so
+`.catch(e => show(e.message || e))` shows text rather than `[object Object]`. Both are non-enumerable: the object serialises
+and spreads as before.
+
+When no answer arrives at all, `statusCode` is `500` and `data` holds a generic message, as it always has. Two more fields say
+what actually happened:
+
+```js
+try {
+    await ogapi.Napi.get('provision/organizations');
+} catch (error) {
+    error.statusCode; // 500
+    error.reason; // 'timeout', 'aborted', 'network' or 'unknown'
+    error.cause; // the original Error
+}
+```
+
+`network` covers a refused connection, a DNS failure and, in a browser, a CORS or CSP block: the browser reports all of them
+the same way, so the library cannot tell them apart. `reason` and `cause` are absent whenever the platform did answer.
+
+A path given to `ogapi.Napi` is relative to `north/v80/`. One that repeats it, such as `/north/v80/provision/...`, is
+rejected before it is sent, with `statusCode` `400` and `reason: 'invalid-path'`.
 
 ## Configuration
 
@@ -58,6 +80,53 @@ Note that a rejection is a plain object today, not an `Error`. That is a known w
 | `mocks`                    | Answers matching requests locally instead of calling OpenGate — see [Transport](#transport).                                        |
 | `_internalCountriesFilter` | Required by `newCountriesCatalog()`; see its JSDoc. `{ organization, identifier, ds }`.                                             |
 | `logger`                   | Where the library's own messages go. `false` silences it, `true` reports everything — see [Logging](#logging).                      |
+| `readOnly`                 | `true` refuses every request but GET, HEAD and searches, before it leaves — see [Read-only clients](#read-only-clients).                  |
+
+### Read-only clients
+
+For code that should only look, such as a dashboard widget or code written by a model, pass `readOnly: true`. GET and HEAD requests and
+searches go through: every search builder, and `ogapi.Napi.post` to a `search/...` path. So does the File Server
+browser session, which reads and writes no data. Anything else, North or South, is
+rejected before it is sent:
+
+```js
+const ogapi = new OpenGateAPI({ url: 'https://opengate.example.com', apiKey: process.env.OPENGATE_API_KEY, readOnly: true });
+
+try {
+    await ogapi.Napi.delete('provision/organizations/my-organization/devices/my-device');
+} catch (error) {
+    error.statusCode; // 403
+    error.reason; // 'read-only'
+}
+```
+
+It prevents mistakes, not misuse. Code that holds the client can still reach the network some other way, so the permissions
+that actually protect the data belong to the key or token you hand it, and to the server or proxy in front of it.
+
+### Cloning a client
+
+`ogapi.clone(overrides)` returns a new client with the same options and the given ones on top. The usual case is handing a
+widget a read-only copy of the client you already have, without repeating its configuration:
+
+```js
+const widgetApi = ogapi.clone({ readOnly: true });
+```
+
+A clone of a read-only client is read-only too, and `clone({ readOnly: false })` on it throws. The merge is shallow, so an
+override of `south` replaces the whole object. `logger` and `hooks` are process-wide: overriding them in a clone changes them
+for every client.
+
+### Renewing a credential
+
+When a token is renewed while the client lives, hand it the new one rather than building another client:
+
+```js
+ogapi.setCredentials({ apiKey: renewedToken }); // or { jwt: renewedJwt }
+```
+
+Only `apiKey` and `jwt` are accepted, so it cannot lift `readOnly` or point the client elsewhere. A key passed as `undefined`
+removes that credential, and `jwt` keeps its precedence over `apiKey`. Clones made earlier keep the credential they were
+given; later ones inherit the new one.
 
 ## What it covers
 
@@ -71,6 +140,7 @@ The entry point exposes 51 factories, plus `ogapi.operations`, `ogapi.alarms` an
 - **Scheduling** — pipelines, REST requests, image executions and their history.
 - **Bulk** — bulk builders, bulk executions, provision processors.
 - **Security** — certificate finder and downloads.
+- **Files** — `newFileServerFinder()` and `fileServerBuilder()` read and write the File Server (see below).
 
 Filters compose:
 
@@ -80,6 +150,39 @@ const { EX } = ogapi;
 EX.and(EX.eq('provision.device.identifier', 'dev-01'), EX.like('provision.device.name', 'gateway'));
 // { and: [ { eq: { 'provision.device.identifier': 'dev-01' } }, { like: { … } } ] }
 ```
+
+### The File Server
+
+The files of each organization live in the File Server, by section (`shared`, `ai`, `lib-fe`, `lib-be`), next to the
+caller's Data Lab folder and the global spaces common to every organization. Choose the space, then pass the path, with `/`
+between folders. Reads go through `newFileServerFinder()`, writes through `fileServerBuilder()`:
+
+```js
+const files = ogapi.fileServerBuilder().inOrganization('my-organization', 'shared');
+await files.upload('reports/2026/q3.csv', 'month,total\n7,120\n', 'text/csv'); // 409 if it exists: replace() overwrites
+await files.copy('reports/2026/q3.csv', { space: 'lab', path: 'data/q3.csv' });
+
+const finder = ogapi.newFileServerFinder().inOrganization('my-organization', 'shared');
+const { data: listing } = await finder.withSort('modified', 'desc').findFolder('reports/2026');
+listing.entries; // [ { name: 'q3.csv', type: 'file', size: 18, modified: '…' } ]
+const { data: bytes } = await finder.download('reports/2026/q3.csv'); // a Buffer in Node, a Blob in a browser
+```
+
+`inLab()` and `inGlobal(section)` pick the other spaces. Uploads take a string, a Blob or File, or bytes, and the
+client's `timeout` applies unless you set `withTimeout(ms)`, which a large file usually needs.
+
+In a browser, what loads by itself (an `img`, a JavaScript module) cannot carry the token. Open a session first: the
+server answers with an `fs_session` cookie, which expires with the token, and the URLs of `urlOf` then work on their own.
+It needs the `jwt` option, since an API key is never kept in a cookie; after `setCredentials({ jwt })`, open it again.
+
+```js
+await ogapi.fileServerBuilder().openSession();
+img.src = ogapi.newFileServerFinder().inOrganization('my-organization', 'shared').urlOf('logos/acme.png');
+// …
+await ogapi.fileServerBuilder().closeSession();
+```
+
+Load modules with `<script type="module" crossorigin="use-credentials">`: a cross-origin `import()` does not send the cookie.
 
 ### The South API
 
@@ -189,6 +292,10 @@ await builder
     .create();
 ```
 
+The identifier is the one field checked before sending, because the entity's URL is built from it:
+without it `create()` throws an `Error` with message `OGAPI_ENTITY_KEY_REQUIRED` and
+`parameter: 'provision.device.identifier'`, as `update()` and `delete()` already did.
+
 `with()` warns and ignores a datastream the organization does not allow, so check the name if a value
 does not arrive. `ogapi.newDevicePlansFinder().findByOrganization(org)` lists the valid plans.
 
@@ -236,6 +343,28 @@ the life of the process.
 ## TypeScript
 
 Type declarations ship with the package and are generated from the JSDoc in `src/`, so they always describe the version you installed. No `@types/` package needed.
+
+The constructor's options are typed as `OpenGateOptions`, the [Configuration](#configuration) table above:
+
+```ts
+import OpenGateAPI, { type OpenGateOptions } from 'opengate-js';
+
+const options: OpenGateOptions = { url: 'https://opengate.example.com', apiKey: process.env.OPENGATE_API_KEY, timeout: 30000 };
+const ogapi = new OpenGateAPI(options);
+```
+
+Keys the type does not list are still accepted, so code that passed extra options keeps compiling.
+
+Chained builder methods keep the builder's own type, so methods that only one builder has stay available
+after the inherited ones:
+
+```ts
+ogapi.entitiesSearchBuilder().filter({}).flattened().limit(10).build();
+```
+
+When you add a chainable method, document it with `@return {this}`, not with the class name. The class
+name collapses the type to that class for every subclass. A regression test
+(`test/unit/regressions/search-builder-chain-types.test.js`) compiles chains like this one.
 
 ## Documentation
 
@@ -395,6 +524,12 @@ Work happens on a branch off `develop`, named after its ticket (`OUW-4887`) or i
 on Node 20, 22 and 24 — on the pull request, and again on the merge. `develop` is where a change is
 proven; nothing is released from a red `develop`.
 
+Every pull request also gets a **Package diff** comment: the package is built from the base branch and
+from the pull request, and `dist/`, `types/` and the API model are compared. That is the question a
+dependency bump raises. "No change" means it cannot reach consumers, and a green CI is enough to merge
+it. Otherwise the comment names the files, and the packages inlined in the browser bundle, that moved.
+`node scripts/package-diff.mjs <base-dir> <head-dir>` runs the same comparison locally.
+
 A release is cut from `master`, which is only ever fast-forwarded to a green `develop`:
 
 1. Bump `version` in `package.json` on `develop`, commit, push, and wait for CI. This bump is the
@@ -439,4 +574,4 @@ It needs one repository secret, `NPM_TOKEN`: an npm automation token with publis
 
 ## License
 
-ISC. See [LICENSE](LICENSE).
+Apache License 2.0. See [LICENSE](LICENSE).

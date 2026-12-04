@@ -23,7 +23,7 @@ export default class PreFilteredSearchBuilder extends FlattenedSearchBuilder {
      * This option forces search api to add a filter of provisioned content
      * @example
      *	ogapi.subscribersSearchBuilder().provisioned()
-     * @return {PreFilteredSearchBuilder}
+     * @return {this}
      */
     provisioned() {
         this._provisioned = true;
@@ -35,7 +35,7 @@ export default class PreFilteredSearchBuilder extends FlattenedSearchBuilder {
      * This option forces search api to add a filter of collected content
      * @example
      *	ogapi.subscribersSearchBuilder().collected()
-     * @return {PreFilteredSearchBuilder}
+     * @return {this}
      */
     collected() {
         this._collected = true;
@@ -56,7 +56,7 @@ export default class PreFilteredSearchBuilder extends FlattenedSearchBuilder {
      *      ]
      *  }) //Custom select
      * @param {!(SelectBuilder|object)} select
-     * @return {PreFilteredSearchBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select || [];
@@ -67,7 +67,7 @@ export default class PreFilteredSearchBuilder extends FlattenedSearchBuilder {
      * The response will return a response without sorted
      * @example
      *	ogapi.assetsSearchBuilder().disableDefaultSorted()
-     * @return {PreFilteredSearchBuilder}
+     * @return {this}
      */
     disableDefaultSorted() {
         this._urlParams.defaultSorted = false;
@@ -78,7 +78,7 @@ export default class PreFilteredSearchBuilder extends FlattenedSearchBuilder {
      * The response will return a response by applying the filter with likes case-no-sensitive
      * @example
      *	ogapi.entitiesSearchBuilder().disableCaseSensitive()
-     * @return {EntitiesSearchBuilder}
+     * @return {this}
      */
     disableCaseSensitive(flag) {
         this._urlParams.caseSensitive = flag ? flag : false;
@@ -89,7 +89,7 @@ export default class PreFilteredSearchBuilder extends FlattenedSearchBuilder {
      * The response will return a response by applying the filter with likes case-no-sensitive
      * @example
      *	ogapi.entitiesSearchBuilder().removeCaseSensitive()
-     * @return {EntitiesSearchBuilder}
+     * @return {this}
      */
     removeCaseSensitive() {
         if (this._urlParams) delete this._urlParams.caseSensitive;

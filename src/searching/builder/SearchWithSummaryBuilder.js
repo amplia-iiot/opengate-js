@@ -23,7 +23,7 @@ export default class SearchWithSummaryBuilder extends SearchBuilder {
      * The response will only have a summary information
      * @example
      *	ogapi.subscriptionsSearchBuilder().summary()
-     * @return {SearchWithSummaryBuilder}
+     * @return {this}
      */
     summary() {
         this._url = this._url + '/summary';

@@ -22,7 +22,7 @@ export default class DatasetSearchBuilder extends SearchBuilder {
      * The search request will have this group by
      * @example
      * @param {!(object)} group
-     * @return {DatasetSearchBuilder}
+     * @return {this}
      */
     group(group) {
         this._builderParams.group = group || {};
@@ -40,7 +40,7 @@ export default class DatasetSearchBuilder extends SearchBuilder {
      *      {"name": "device.temperature.value","fields": [{"field": "value","alias": "identifier"}]}]
      *   }) //Custom select
      * @param {!(SelectBuilder|object)} select
-     * @return {DatasetSearchBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select || [];
@@ -51,7 +51,7 @@ export default class DatasetSearchBuilder extends SearchBuilder {
      * The search request will use this sort
      * @example
      * @param {!(string)} sort
-     * @return {DatasetSearchBuilder}
+     * @return {this}
      */
     sort(sort) {
         this._builderParams.sort = sort || undefined;

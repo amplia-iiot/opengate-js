@@ -32,7 +32,7 @@ export default class SoftwaresSearchBuilder extends SearchWithSummaryBuilder {
      *  ogapi.softwareSearchBuilder().withId('mySoftwareId').build()
      * @param {!string} softwareId - software id
      * @throws {Error} throw error when softwareId is not typeof string
-     * @return {SoftwaresSearchBuilder}
+     * @return {this}
      */
     withId(softwareId) {
         if (typeof softwareId !== 'string') {
@@ -49,7 +49,7 @@ export default class SoftwaresSearchBuilder extends SearchWithSummaryBuilder {
      *  ogapi.softwareSearchBuilder().withName('mySoftware').build()
      * @param {!string} softwareName - software name
      * @throws {Error} throw error when softwareName is not typeof string
-     * @return {SoftwaresSearchBuilder}
+     * @return {this}
      */
     withName(softwareName) {
         if (typeof softwareName !== 'string') {
@@ -102,7 +102,7 @@ export default class SoftwaresSearchBuilder extends SearchWithSummaryBuilder {
      *  ogapi.softwareSearchBuilder().withVersion('mySoftwareVersion).build()
      * @param {!string} softwareVersion - software version
      * @throws {Error} throw error when softwareVersion is not typeof string
-     * @return {SoftwaresSearchBuilder}
+     * @return {this}
      */
     withVersion(softwareVersion) {
         if (typeof softwareVersion !== 'string') {
@@ -119,7 +119,7 @@ export default class SoftwaresSearchBuilder extends SearchWithSummaryBuilder {
      *  ogapi.hardwareSearchBuilder().withHardwareId('myHardware').build()
      * @param {!string} hardwareId - hardware id
      * @throws {Error} throw error when hardwareId is not typeof string
-     * @return {SoftwaresSearchBuilder}
+     * @return {this}
      */
     withHardwareId(hardwareId) {
         if (typeof hardwareId !== 'string') {
@@ -136,7 +136,7 @@ export default class SoftwaresSearchBuilder extends SearchWithSummaryBuilder {
      *  ogapi.softwareSearchBuilder().withModel('myModel').build()
      * @param {!string} modelName - model name
      * @throws {Error} throw error when modelName is not typeof string
-     * @return {SoftwaresSearchBuilder}
+     * @return {this}
      */
     withModel(modelName) {
         if (typeof modelName !== 'string') {
@@ -153,7 +153,7 @@ export default class SoftwaresSearchBuilder extends SearchWithSummaryBuilder {
      *  ogapi.softwareSearchBuilder().withModelVersion('myModelVersion).build()
      * @param {!string} modelVersion - model version
      * @throws {Error} throw error when modelVersion is not typeof string
-     * @return {SoftwaresSearchBuilder}
+     * @return {this}
      */
     withModelVersion(modelVersion) {
         if (typeof modelVersion !== 'string') {
@@ -170,7 +170,7 @@ export default class SoftwaresSearchBuilder extends SearchWithSummaryBuilder {
      *  ogapi.softwareSearchBuilder().withManufacturer('myManufacturer').build()
      * @param {!string} manufacturerName - manufacturer name
      * @throws {Error} throw error when modelName is not typeof string
-     * @return {SoftwaresSearchBuilder}
+     * @return {this}
      */
     withManufacturer(manufacturerName) {
         if (typeof manufacturerName !== 'string') {

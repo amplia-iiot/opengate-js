@@ -22,7 +22,7 @@ export default class ChannelsSearchBuilder extends SearchWithSummaryBuilder {
      * The response will return a response without sorted
      * @example
      *	ogapi.channelsSearchBuilder().disableDefaultSorted()
-     * @return {ChannelsSearchBuilder}
+     * @return {this}
      */
     disableDefaultSorted() {
         this._urlParams.defaultSorted = false;
@@ -33,7 +33,7 @@ export default class ChannelsSearchBuilder extends SearchWithSummaryBuilder {
      * The response will only have a summary information
      * @example
      *	ogapi.channelsSearchBuilder().summary()
-     * @return {SearchWithSummaryBuilder}
+     * @return {this}
      */
     summary() {
         this._summary = true;

@@ -43,7 +43,7 @@ export default class OperationalStatusSearchBuilder extends SearchBuilder {
      *  ogapi.operationalStatusSearchBuilder().withId('myId').build()
      * @param {!string} operationalStatusId - operational status id
      * @throws {Error} throw error when hardwareId is not typeof string
-     * @return {OperationalStatusSearchBuilder}
+     * @return {this}
      */
     withId(operationalStatusId) {
         if (typeof operationalStatusId !== 'string') {
@@ -63,7 +63,7 @@ export default class OperationalStatusSearchBuilder extends SearchBuilder {
      *  ogapi.operationalStatusSearchBuilder().withEntityType('myEntityType').build()
      * @param {!string} entityType - model name
      * @throws {Error} throw error when entityType is not typeof string
-     * @return {OperationalStatusSearchBuilder}
+     * @return {this}
      */
     withEntityType(entityType) {
         if (typeof entityType !== 'string') {

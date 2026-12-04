@@ -43,7 +43,7 @@ export default class AdministrativeStateSearchBuilder extends SearchBuilder {
      *  ogapi.administrativeStateSearchBuilder().withId('myId').build()
      * @param {!string} administrativeStateId - specific type id
      * @throws {Error} throw error when hardwareId is not typeof string
-     * @return {AdministrativeStateSearchBuilder}
+     * @return {this}
      */
     withId(administrativeStateId) {
         if (typeof administrativeStateId !== 'string') {
@@ -63,7 +63,7 @@ export default class AdministrativeStateSearchBuilder extends SearchBuilder {
      *  ogapi.administrativeStateSearchBuilder().withEntityType('myEntityType').build()
      * @param {!string} entityType - model name
      * @throws {Error} throw error when entityType is not typeof string
-     * @return {AdministrativeStateSearchBuilder}
+     * @return {this}
      */
     withEntityType(entityType) {
         if (typeof entityType !== 'string') {

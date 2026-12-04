@@ -162,6 +162,8 @@ import OrganizationPlans from './plan/OrganizationPlans';
 import DevicePlans from './plan/DevicePlans';
 import OrganizationPlansFinder from './plan/OrganizationPlansFinder';
 import DevicePlansFinder from './plan/DevicePlansFinder';
+import FileServerFinder from './fileServer/FileServerFinder';
+import FileServer from './fileServer/FileServer';
 
 /**
  * Registers the `hooks.beforeStart` callback, which is called with the request just before it
@@ -176,6 +178,34 @@ import DevicePlansFinder from './plan/DevicePlansFinder';
  * It stays process-wide, as the patch was: one callback for every client, last registration wins.
  */
 const registerBeforeStartHook = setBeforeStart;
+
+/**
+ * The options each client was built with, for clone() and setCredentials(). Kept out of the instance
+ * so that code holding a read-only client can neither read them nor swap them to widen its clones.
+ */
+const optionsOf = new WeakMap();
+
+const CREDENTIALS = ['apiKey', 'jwt'];
+
+/**
+ * What `new OpenGateAPI(options)` accepts. The README's Configuration section explains each one.
+ * @typedef {object} OpenGateOptions
+ * @property {string} url - Base URL of the North API.
+ * @property {string} [apiKey] - Sent as `X-ApiKey`.
+ * @property {string} [jwt] - Sent as `Authorization: Bearer ...`; takes precedence over `apiKey` on North calls.
+ * @property {number} [timeout] - Milliseconds. Defaults to 5000; -1 disables the timeout.
+ * @property {{url: string}} [south] - Only needed to call the South API.
+ * @property {{beforeStart?: function(object): void}} [hooks] - `beforeStart` receives each request just before it leaves.
+ * @property {object} [mocks] - Routes answered locally instead of calling OpenGate, keyed by verb and path.
+ * @property {boolean|{debug?: Function, info?: Function, warn?: Function, error?: Function}} [logger] - Where the
+ * library's own messages go: `false` silences it, `true` reports everything, or your own logger.
+ * @property {boolean} [readOnly] - Refuse every request but GET, HEAD and searches before it is sent.
+ * @property {{organization: string, identifier: string, ds: string}} [_internalCountriesFilter] - Required by
+ * `newCountriesCatalog()`.
+ * @property {string} [port] - Ignored. Kept so code that passes it still type-checks.
+ * @property {string} [version] - Ignored. Kept so code that passes it still type-checks.
+ */
+
 /**
  * This is an abstract class. It must be extended by another class that defines the backend, and it is used to make
  * requests to the OpenGate North API from a browser or a Node.js server.
@@ -183,8 +213,9 @@ const registerBeforeStartHook = setBeforeStart;
 export default class InternalOpenGateAPI {
     /**
      * Constructor
-     * @param {{ url: string,port: string,version: string,apiKey: string}} _options - this is configuration about Opengate North API.
-     * @param {AmpliaREST} ampliaREST - this is a backend selected to manage a request to Opengate North API.
+     * @param {object} northAmpliaREST - the client that sends requests to the North API.
+     * @param {object} southAmpliaREST - the client that sends requests to the South API.
+     * @param {OpenGateOptions & Record<string, unknown>} _options - the client's configuration.
      */
     constructor(northAmpliaREST, southAmpliaREST, _options) {
         if (this.constructor === InternalOpenGateAPI) {
@@ -202,6 +233,7 @@ export default class InternalOpenGateAPI {
         if (_options.hooks && _options.hooks.beforeStart && typeof _options.hooks.beforeStart === 'function') {
             registerBeforeStartHook(_options.hooks.beforeStart);
         }
+        optionsOf.set(this, Object.freeze({ ..._options }));
         this.Napi = northAmpliaREST;
         this.Sapi = southAmpliaREST;
         this.EX = Expression;
@@ -209,6 +241,61 @@ export default class InternalOpenGateAPI {
         this.operations = new Operations(this);
         this.alarms = new AlarmActions(this);
         this.entityBuilder = new EntityBuilder(this);
+    }
+
+    /**
+     * A new client with this one's options, and the given ones on top. The merge is shallow: an
+     * override of `south` replaces the whole object.
+     *
+     * A clone of a read-only client is read-only too, and asking for `readOnly: false` throws: code
+     * handed a read-only client cannot widen it this way. `logger` and `hooks` are process-wide, so
+     * overriding them in a clone changes them for every client.
+     * @example
+     *  const widgetApi = ogapi.clone({ readOnly: true });
+     * @param {Partial<OpenGateOptions> & Record<string, unknown>} [overrides] - the options to change.
+     * @return {this}
+     */
+    clone(overrides = {}) {
+        const own = optionsOf.get(this);
+        if (own.readOnly && 'readOnly' in overrides && !overrides.readOnly) {
+            throw new Error('OGAPI: a clone of a read-only client is read-only too');
+        }
+        const options = { ...own, ...overrides };
+        if (own.readOnly) options.readOnly = true;
+        return new this.constructor(options);
+    }
+
+    /**
+     * Replaces the credential of this client, for a token that is renewed while the client lives.
+     * Only `apiKey` and `jwt` are accepted, so it can never lift `readOnly` or move the client to
+     * another platform. A key passed as `undefined` removes that credential; keys left out keep
+     * theirs. `jwt` takes precedence over `apiKey` on North calls, as at construction. Clones made
+     * earlier keep the credential they were given; later ones inherit the new one.
+     * @example
+     *  ogapi.setCredentials({ apiKey: renewedViewToken });
+     * @param {{apiKey?: string, jwt?: string}} credentials
+     * @return {this}
+     */
+    setCredentials(credentials) {
+        if (!credentials || typeof credentials !== 'object') {
+            throw new Error('OGAPI: setCredentials takes an object such as { apiKey } or { jwt }');
+        }
+        const keys = Object.keys(credentials);
+        const unknown = keys.filter(key => !CREDENTIALS.includes(key));
+        if (keys.length === 0 || unknown.length) {
+            throw new Error('OGAPI: setCredentials only takes apiKey and jwt' + (unknown.length ? ', not ' + unknown.join(', ') : ''));
+        }
+        keys.forEach(key => {
+            if (credentials[key] !== undefined && typeof credentials[key] !== 'string') {
+                throw new Error('OGAPI: ' + key + ' must be a string, or undefined to remove it');
+            }
+        });
+
+        const picked = {};
+        keys.forEach(key => (picked[key] = credentials[key]));
+        [this.Napi, this.Sapi].forEach(client => Object.assign(client._options, picked));
+        optionsOf.set(this, Object.freeze({ ...optionsOf.get(this), ...picked }));
+        return this;
     }
 
     /**
@@ -1408,5 +1495,25 @@ export default class InternalOpenGateAPI {
      */
     devicePlansBuilder(organization) {
         return new DevicePlans(this, organization);
+    }
+
+    /**
+     * This returns a util to read the File Server: list folders, download files and folders, read metadata
+     * @example
+     *  ogapi.newFileServerFinder().inOrganization('my-org', 'shared').findFolder('reports')
+     * @return {FileServerFinder}
+     */
+    newFileServerFinder() {
+        return new FileServerFinder(this);
+    }
+
+    /**
+     * This returns a util to write in the File Server: upload, replace, create folders, extract, delete, move and copy
+     * @example
+     *  ogapi.fileServerBuilder().inLab().upload('notes/plan.txt', 'text')
+     * @return {FileServer}
+     */
+    fileServerBuilder() {
+        return new FileServer(this);
     }
 }

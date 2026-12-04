@@ -49,7 +49,7 @@ export default class DatapointsSearchBuilder extends SearchBuilder {
      *	ogapi.datapointsSearchBuilder().withDeviceId('myDevice').build()
      * @param {!string} deviceId - Prov.customId of Device
      * @throws {Error} throw error when deviceId is not typeof string
-     * @return {DatapointsSearchBuilder}
+     * @return {this}
      */
     withDeviceId(deviceId) {
         if (typeof deviceId !== 'string') {
@@ -66,7 +66,7 @@ export default class DatapointsSearchBuilder extends SearchBuilder {
      *	ogapi.datapointsSearchBuilder().withDeviceId('myDevice').build()
      * @param {!string} datastreamId - Datastream.id of Datapoint
      * @throws {Error} throw error when datastreamId is not typeof string
-     * @return {DatapointsSearchBuilder}
+     * @return {this}
      */
     withDatastream(datastreamId) {
         if (typeof datastreamId !== 'string') {
@@ -83,7 +83,7 @@ export default class DatapointsSearchBuilder extends SearchBuilder {
      *	ogapi.datapointsSearchBuilder().withDeviceId('myDevice').build()
      * @param {!string} feedId - Datastream.id of Datapoint
      * @throws {Error} throw error when datastreamId is not typeof string
-     * @return {DatapointsSearchBuilder}
+     * @return {this}
      */
     withFeed(feedId) {
         if (typeof feedId !== 'string') {
@@ -100,7 +100,7 @@ export default class DatapointsSearchBuilder extends SearchBuilder {
     //	*	ogapi.datapointsSearchBuilder().addTag('tag').build()
     //	* @param {!string} tagName - Add a tag into tags array
     //	* @throws {Error} throw error when tagName is not typeof string
-    //	* @return {datapointsSearchBuilder}
+    //	* @return {this}
     //	*/
     //	addTag(tagName){
     //		if (typeof tagName !== 'string' ){
@@ -180,7 +180,7 @@ export default class DatapointsSearchBuilder extends SearchBuilder {
      *      {"name": "device.temperature.value","fields": [{"field": "value","alias": "identifier"}]}]
      *   }) //Custom select
      * @param {!(SelectBuilder|object)} select
-     * @return {SearchBuilder}
+     * @return {this}
      */
     select(select) {
         this._builderParams.select = select;

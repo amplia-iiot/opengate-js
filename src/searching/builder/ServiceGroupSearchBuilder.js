@@ -44,7 +44,7 @@ export default class ServiceGroupSearchBuilder extends SearchBuilder {
      *  ogapi.serviceGroupSearchBuilder().withEntityType('myEntityType').build()
      * @param {!string} entityType - entity type
      * @throws {Error} throw error when entityType is not typeof string
-     * @return {ServiceGroupSearchBuilder}
+     * @return {this}
      */
     withEntityType(entityType) {
         if (typeof entityType !== 'string') {

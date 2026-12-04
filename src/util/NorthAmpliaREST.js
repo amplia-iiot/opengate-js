@@ -9,6 +9,37 @@ import RequestSpec from './http/RequestSpec';
 import { register as registerMock } from './http/mockRouter';
 import logger from './logger';
 
+/** What a rejection says when nothing better is known; never repeated in its `message`. */
+const BROKEN = 'OGAPI: Something is broken. Please contact with your administrator.';
+
+/**
+ * Gives a rejection a readable `message` and `toString()`. Both are non-enumerable, so the object
+ * serialises, spreads and compares exactly as before; but code written the usual way,
+ * `.catch(e => show(e.message || e))`, no longer shows "[object Object]".
+ *
+ * It is still a plain object, not an Error: that change waits for a major version.
+ * @param {object} rejection
+ * @return {object} the same object.
+ */
+function readable(rejection) {
+    const errors = rejection.data && Array.isArray(rejection.data.errors) ? rejection.data.errors : [];
+    const first = errors[0] || {};
+    let message;
+    if (rejection.reason === 'invalid-path' || rejection.reason === 'read-only') {
+        message = first.message;
+    } else if (rejection.reason) {
+        const why = rejection.cause && rejection.cause.message ? ': ' + rejection.cause.message : '';
+        message = 'OGAPI: no response (' + rejection.reason + ')' + why;
+    } else {
+        const known = first.message === BROKEN ? '' : first.message;
+        const detail = known || first.description || (typeof rejection.data === 'string' ? rejection.data : '');
+        message = 'HTTP ' + rejection.statusCode + (detail ? ': ' + detail : '');
+    }
+    Object.defineProperty(rejection, 'message', { value: message, writable: true, configurable: true });
+    Object.defineProperty(rejection, 'toString', { value: () => message, writable: true, configurable: true });
+    return rejection;
+}
+
 /**
  * Encodes one query parameter value.
  *
@@ -158,10 +189,51 @@ export default class NorthAmpliaREST {
      * @return {Promise}
      */
     get(url, timeout, headers, parameters, asBlob, serviceBaseURL) {
+        const rejected = this._guard('GET', url, serviceBaseURL);
+        if (rejected) return rejected;
         const _url = this._createUrl(url, parameters, serviceBaseURL);
         logger.info('GET', _url);
         var req = new RequestSpec('GET', _url);
         return this._createPromiseRequest(req, null, timeout, headers, asBlob);
+    }
+
+    /**
+     * Invoke HEAD action to url specified: the headers of the same GET, without body
+     * @param {!string} url - url to execute HEAD
+     * @param {number} timeout - timeout in milliseconds
+     * @param {object} headers - headers of request
+     * @param {object} parameters - parameters of request
+     * @param {string} serviceBaseURL - base of the uri petition
+     * @return {Promise}
+     */
+    /**
+     * A request sent with the browser's credentials mode `include`, so that a cookie the service sets
+     * or removes from another origin is kept, and sent later by `img`, `script` and `fetch`. It is for
+     * opening and closing a cookie session, which reads and writes no data: a read-only client sends
+     * it too. In Node, where fetch keeps no cookies, the `set-cookie` header is in the response.
+     * @param {!string} method - POST to open, DELETE to close.
+     * @param {!string} url - url of the session
+     * @param {number} timeout - timeout in milliseconds
+     * @param {string} serviceBaseURL - base of the uri petition
+     * @return {Promise}
+     * @private
+     */
+    _sessionRequest(method, url, timeout, serviceBaseURL) {
+        const rejected = this._rejectDuplicatedBase(url, serviceBaseURL);
+        if (rejected) return rejected;
+        const _url = this._createUrl(url, undefined, serviceBaseURL);
+        logger.info(method, _url);
+        var req = new RequestSpec(method, _url).withCredentials();
+        return this._createPromiseRequest(req, null, timeout);
+    }
+
+    head(url, timeout, headers, parameters, serviceBaseURL) {
+        const rejected = this._guard('HEAD', url, serviceBaseURL);
+        if (rejected) return rejected;
+        const _url = this._createUrl(url, parameters, serviceBaseURL);
+        logger.info('HEAD', _url);
+        var req = new RequestSpec('HEAD', _url);
+        return this._createPromiseRequest(req, null, timeout, headers);
     }
 
     /**
@@ -175,6 +247,8 @@ export default class NorthAmpliaREST {
      * @return {Promise}
      */
     patch(url, data, timeout, headers, parameters, serviceBaseURL) {
+        const rejected = this._guard('PATCH', url, serviceBaseURL);
+        if (rejected) return rejected;
         const _url = this._createUrl(url, parameters, serviceBaseURL);
         logger.info('PATCH', _url);
         var req = new RequestSpec('PATCH', _url).send(data);
@@ -193,6 +267,8 @@ export default class NorthAmpliaREST {
      * @return {Promise}
      */
     post(url, data, timeout, headers, parameters, serviceBaseURL) {
+        const rejected = this._guard('POST', url, serviceBaseURL);
+        if (rejected) return rejected;
         const _url = this._createUrl(url, parameters, serviceBaseURL);
         logger.info('POST', _url);
         var req = new RequestSpec('POST', _url).send(data);
@@ -212,6 +288,8 @@ export default class NorthAmpliaREST {
      * @return {Promise}
      */
     post_multipart(url, formData, events, timeout, headers, parameters, serviceBaseURL) {
+        const rejected = this._guard('POST', url, serviceBaseURL);
+        if (rejected) return rejected;
         const _url = this._createUrl(url, parameters, serviceBaseURL);
         logger.info('POST_MULTIPART', _url);
         let req = new RequestSpec('POST', _url);
@@ -232,17 +310,16 @@ export default class NorthAmpliaREST {
      * @return {Promise}
      */
     put(url, data, timeout, headers, parameters, serviceBaseURL) {
+        const rejected = this._guard('PUT', url, serviceBaseURL);
+        if (rejected) return rejected;
         const _url = this._createUrl(url, parameters, serviceBaseURL);
         logger.info('PUT', _url);
         var req = new RequestSpec('PUT', _url).send(data);
 
-        if (headers) {
-            headers['Content-Type'] = 'application/json';
-        } else {
-            headers = {
-                'Content-Type': 'application/json'
-            };
-        }
+        // JSON unless the caller names another type, as the File Server does for a raw body. The
+        // caller's object is not modified.
+        const callerSetType = Object.keys(headers || {}).some(key => key.toLowerCase() === 'content-type' && headers[key] !== undefined);
+        if (!callerSetType) headers = Object.assign({}, headers, { 'Content-Type': 'application/json' });
 
         return this._createPromiseRequest(req, null, timeout, headers);
     }
@@ -259,6 +336,8 @@ export default class NorthAmpliaREST {
      * @return {Promise}
      */
     put_multipart(url, formData, events, timeout, headers, parameters, serviceBaseURL) {
+        const rejected = this._guard('PUT', url, serviceBaseURL);
+        if (rejected) return rejected;
         const _url = this._createUrl(url, parameters, serviceBaseURL);
         logger.info('PUT_MULTIPART', _url);
         let req = new RequestSpec('PUT', _url);
@@ -341,6 +420,8 @@ export default class NorthAmpliaREST {
      * @return {Promise}
      */
     delete(url, timeout, headers, parameters, body, serviceBaseURL) {
+        const rejected = this._guard('DELETE', url, serviceBaseURL);
+        if (rejected) return rejected;
         const _url = this._createUrl(url, parameters, serviceBaseURL);
         logger.info('DELETE', _url);
         var req;
@@ -384,6 +465,74 @@ export default class NorthAmpliaREST {
         });
 
         return this._url(this._options) + '/' + this._getDefaultBaseURL(serviceBaseURL) + '/' + encode.join('/');
+    }
+
+    /**
+     * POST for a search, which reads. The search layer calls this instead of `post` so that a
+     * read-only client lets it through; the mark lasts only for the synchronous guard inside `post`.
+     * @return {Promise}
+     */
+    _searchPost(url, data, timeout, headers, parameters, serviceBaseURL) {
+        this._searchIntent = true;
+        try {
+            return this.post(url, data, timeout, headers, parameters, serviceBaseURL);
+        } finally {
+            this._searchIntent = false;
+        }
+    }
+
+    /** @return {Promise|null} a rejection to return before sending, or null to go ahead. */
+    _guard(method, url, serviceBaseURL) {
+        return this._rejectDuplicatedBase(url, serviceBaseURL) || this._rejectWrite(method, url);
+    }
+
+    /**
+     * With `readOnly`, everything but GET, HEAD and search POSTs is refused before it leaves: the search
+     * builders, and a free `post` to a `search/...` path. It guards against mistakes, not against
+     * code that holds the client and means harm -- `_searchPost` and `fetch` are one call away. The
+     * server, or a proxy in front of it, remains the boundary.
+     * @return {Promise|null}
+     */
+    _rejectWrite(method, url) {
+        if (!this._options.readOnly || method === 'GET' || method === 'HEAD') return null;
+        const isSearch = this._searchIntent || (typeof url === 'string' && /^\/*search\//.test(url));
+        if (method === 'POST' && isSearch) return null;
+
+        const message = 'OGAPI: read-only client refused ' + method + ' ' + url;
+        return q.reject(
+            readable({
+                statusCode: 403,
+                data: { errors: [{ code: 403, message: message }] },
+                reason: 'read-only',
+                cause: new Error(message)
+            })
+        );
+    }
+
+    /**
+     * The default base (`north/v80`, or `v80` on South) is prepended to every path, so a path that
+     * repeats it, such as `/north/v80/provision/...`, used to reach `north/v80//north/v80/...` and
+     * fail with a misleading error. Such a call never worked, so refusing it breaks nothing. A
+     * caller-given `serviceBaseURL` is left alone: its paths are its own business.
+     * @return {Promise|null} a rejection to return, or null when the path is fine.
+     */
+    _rejectDuplicatedBase(url, serviceBaseURL) {
+        if (serviceBaseURL || typeof url !== 'string') return null;
+        const base = this._getDefaultBaseURL();
+        const firstSegment = base.split('/')[0];
+        if (url.replace(/^\/+/, '').split('/')[0] !== firstSegment) return null;
+
+        const message =
+            'OGAPI: the path "' + url + '" already starts with "' + firstSegment + '/", but "' + base +
+            '/" is prepended to every path. Pass the path relative to it, or give a serviceBaseURL.';
+        return q.reject(
+            readable({
+                statusCode: 400,
+                data: { errors: [{ code: 400, message: message }] },
+                reason: 'invalid-path',
+                cause: new Error(message)
+            })
+        );
     }
 
     _getDefaultBaseURL(serviceBaseURL) {
@@ -441,7 +590,7 @@ export default class NorthAmpliaREST {
                     errors: [
                         {
                             code: status,
-                            message: 'OGAPI: Something is broken. Please contact with your administrator.'
+                            message: BROKEN
                         }
                     ]
                 };
@@ -459,11 +608,18 @@ export default class NorthAmpliaREST {
                         status = 408;
                     }
                 }
-                defered.reject({
+                const rejection = {
                     statusCode: status,
                     data: data,
                     headers: headers
-                });
+                };
+                // No response arrived. statusCode stays 500, which the web GUI handles as a generic
+                // failure; reason and cause say what actually happened.
+                if (typeof err.response === 'undefined') {
+                    rejection.reason = err.reason || 'unknown';
+                    rejection.cause = err;
+                }
+                defered.reject(readable(rejection));
             } else {
                 defered.resolve(res);
             }
