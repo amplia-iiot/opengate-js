@@ -4,7 +4,7 @@
 
 - `src/` contains domain-specific modules (alarms, operations, provisioning, timeseries, etc.) and shared utilities; entry points `opengate-api-npm.js` and `opengate-api-bower.js` assemble exports from here.
 - `dist/` holds the build output and is not in the repository. It used to be committed, and for years it lagged behind its own source.
-- `scripts/` holds the build (`build.mjs`), the acceptance runner (`e2e.mjs`) and the documentation generators; `manual/` contains product guidance.
+- `scripts/` holds the build (`build.mjs`), the acceptance runner (`e2e.mjs`), the smoke and browser checks, and `package-diff.mjs`; `manual/` contains product guidance.
 - `tools/apidoc/` derives the API model and the TypeScript declarations from the JSDoc in `src/`; both outputs are generated, never committed.
 - Unit tests live in `test/unit/`; acceptance tests in `features/`. `test/client/` holds browser mocha specs, dead since 2021 and not linted or run.
 
