@@ -1,6 +1,11 @@
 import NorthAmpliaREST from './NorthAmpliaREST';
 
 export default class SouthAmpliaREST extends NorthAmpliaREST {
+    /**
+     * Client of the OpenGate South API.
+     * @param {object} _options - configuration of the South API
+     * @param {object} [headers] - headers sent with every request
+     */
     constructor(_options, headers) {
         super(_options, headers);
         this._isSouth = true;

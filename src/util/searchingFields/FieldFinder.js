@@ -532,6 +532,12 @@ const FIELD_SEARCHER = {
 };
 
 export default class FieldFinder {
+    /**
+     * Finds the searchable fields of a resource.
+     * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} url - search resource whose fields are found
+     * @param {object} [extraData] - context of the resource, such as `organization`
+     */
     constructor(ogapi, url, extraData) {
         this._ogapi = ogapi;
         this._url = url;
@@ -542,6 +548,10 @@ export default class FieldFinder {
             this._resourceTypes = match_url_resourceType.get(url);
         }
     }
+    /**
+     * Fields recommended for a partial path, identifiers only.
+     * @param {!string} input - partial field path, dot separated
+     */
     find(input = '') {
         let defered = q.defer();
         let objSearcher = {
@@ -553,6 +563,10 @@ export default class FieldFinder {
         FIELD_SEARCHER[this._type].call(this, objSearcher, defered);
         return defered.promise;
     }
+    /**
+     * Fields recommended for a partial path, with their complete structure.
+     * @param {!string} input - partial field path, dot separated
+     */
     findAll(input = '') {
         let defered = q.defer();
         let objSearcher = {
@@ -566,6 +580,10 @@ export default class FieldFinder {
         return defered.promise;
     }
 
+    /**
+     * The path of a field.
+     * @param {!string} field - field identifier
+     */
     findFieldPath(field = '') {
         let defered = q.defer();
         let objSearcher = {

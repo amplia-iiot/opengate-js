@@ -5,6 +5,10 @@ import Search from '../Search';
  * @example ogapi.rawSearchBuilder().from('myresource').filter({and:[]})
  */
 export default class RawSearchBuilder {
+    /**
+     * Builds a search from a raw filter.
+     * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     */
     constructor(ogapi) {
         this._api = ogapi;
     }

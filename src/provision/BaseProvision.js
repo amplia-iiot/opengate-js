@@ -112,6 +112,7 @@ export default class BaseProvision {
     /**
      * This invoke a request to OpenGate North API and the callback is managed by promises This function deletes a
      * provisioned entity
+     * @param {object} [body] - body sent with the DELETE request
      * @return {Promise}
      * @property {function (result:object, statusCode:number)} then - When request it is OK
      * @property {function (error:string)} catch - When request it is NOK

@@ -51,6 +51,7 @@ export default class EntitiesSearchBuilder extends SearchWithSummaryBuilder {
      * The response will return a response by applying the filter with likes case-no-sensitive
      * @example
      *	ogapi.entitiesSearchBuilder().disableCaseSensitive()
+     * @param {boolean} [flag] - value of `caseSensitive`. Omit it to disable case sensitivity
      * @return {this}
      */
     disableCaseSensitive(flag) {

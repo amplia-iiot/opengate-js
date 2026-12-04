@@ -435,6 +435,9 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a util to update an Operation Type
+     * @param {!string} organization - organization name
+     * @param {string} [name] - name of the operation type, only to update one
+     * @param {object} [operationTypeObj] - its current values, loaded into the builder
      * @return {OperationType}
      */
     operationTypeBuilder(organization, name, operationTypeObj) {
@@ -483,6 +486,10 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a util to update a Rule Configuration
+     * @param {!string} organization - organization name
+     * @param {!string} channel - channel name
+     * @param {string} [name] - identifier of the rule configuration, only to update one
+     * @param {object} [ruleConfigObj] - its current values, loaded into the builder
      * @return {RuleConfigurations}
      */
     ruleConfigurationBuilder(organization, channel, name, ruleConfigObj) {
@@ -812,6 +819,8 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a DatasetEntitiesSearchBuilder to build a specific DatasetEntitiesSearch
+     * @param {!string} organization - organization name
+     * @param {!string} dataset - dataset identifier
      * @return {DatasetEntitiesSearchBuilder}
      */
     datasetEntitiesSearchBuilder(organization, dataset) {
@@ -820,6 +829,8 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a DatasetSearchBuilder to build a specific DatasetSearch
+     * @param {!string} organization - organization name
+     * @param {!string} dataset - dataset identifier
      * @return {DatasetSearchBuilder}
      */
     datasetSearchBuilder(organization, dataset) {
@@ -828,6 +839,8 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a TimeserieSearchBuilder to build a specific TimeserieSearch
+     * @param {!string} organization - organization name
+     * @param {!string} timeserie - timeserie identifier
      * @return {TimeserieSearchBuilder}
      */
     timeserieSearchBuilder(organization, timeserie) {
@@ -836,6 +849,9 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a TimeserieDownsamplerBuilder to build a specific TimeserieDownsampler
+     * @param {!string} organization - organization name
+     * @param {!string} timeserie - timeserie identifier
+     * @param {!string} entityId - identifier of the entity whose data is downsampled
      * @return {TimeserieDownsamplerBuilder}
      */
     timeserieDownsamplerBuilder(organization, timeserie, entityId) {
@@ -844,6 +860,8 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a TimeserieDatasetBuilder to build a specific TimeserieDataset
+     * @param {!string} organization - organization name
+     * @param {!string} timeserie - timeserie identifier
      * @return {TimeserieDatasetBuilder}
      */
     timeserieDatasetBuilder(organization, timeserie) {
@@ -1109,6 +1127,8 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a TimeserieBuilder to build a specific timeserie
+     * @param {string} [organization] - organization name
+     * @param {string} [identifier] - name of the function, only to update one
      * @return {TimeseriesFunction}
      */
     timeseriesFunctionBuilder(organization, identifier) {
@@ -1141,6 +1161,7 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a Datamodels to build a specific Datamodels
+     * @param {!string} organization - organization name
      * @return {Datamodels}
      */
     datamodelsBuilder(organization) {
@@ -1149,6 +1170,8 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a DatamodelsHelper to build a specific DatamodelsHelper
+     * @param {!string} organization - organization name
+     * @param {!object} datamodel - the datamodel to work on
      * @return {DatamodelsHelper}
      */
     datamodelsHelper(organization, datamodel) {
@@ -1173,6 +1196,9 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a util to create a bulk execution
+     * @param {!string} organization - organization name
+     * @param {!string} processorId - provision processor used for the bulk provision
+     * @param {number} [timeout] - timeout in milliseconds
      * @return {BulkExecutionBuilder}
      */
     bulkExecutionBuilder(organization, processorId, timeout) {
@@ -1245,6 +1271,10 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a ConnectorFunctions
+     * @param {!string} organization - organization name
+     * @param {!string} channel - channel name
+     * @param {string} [identifier] - identifier of the connector function, only to update one
+     * @param {object} [connectorFunctionData] - its current values, loaded into the builder
      * @return {ConnectorFunctions}
      */
     connectorFunctionsBuilder(organization, channel, identifier, connectorFunctionData) {
@@ -1287,6 +1317,7 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a ManufacturerModelsBuilder to build a specific ManufacturerModelsBuilder
+     * @param {!string} manufacturerIdentifier - manufacturer identifier
      * @return {ManufacturerModelsBuilder}
      */
     manufacturerModelsBuilder(manufacturerIdentifier) {
@@ -1311,6 +1342,7 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a OrganizationManufacturersBuilder to build a specific OrganizationManufacturersBuilder
+     * @param {!string} organization - organization name
      * @return {OrganizationManufacturersBuilder}
      */
     organizationManufacturersBuilder(organization) {
@@ -1319,6 +1351,8 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a OrganizationManufacturerModelsBuilder to build a specific OrganizationManufacturerModelsBuilder
+     * @param {!string} organization - organization name
+     * @param {!string} manufacturerIdentifier - manufacturer identifier
      * @return {OrganizationManufacturerModelsBuilder}
      */
     organizationManufacturerModelsBuilder(organization, manufacturerIdentifier) {
@@ -1351,6 +1385,7 @@ export default class InternalOpenGateAPI {
 
     /**
      * This returns a SoftwaresBuilder to build a specific SoftwaresBuilder
+     * @param {!string} organization - organization name
      * @return {SoftwaresBuilder}
      */
     softwaresBuilder(organization) {

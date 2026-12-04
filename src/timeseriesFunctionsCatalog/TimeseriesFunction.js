@@ -113,6 +113,10 @@ export default class TimeseriesFunction extends BaseProvision {
         return this;
     }
 
+    /**
+     * Set the metadata of the function.
+     * @param {*} file - metadata of the function
+     */
     withMetadataFile(file) {
         // if (typeof file !== 'object')
         //     throw parameterError("Parameter action requires name and type", { parameter: 'action' });

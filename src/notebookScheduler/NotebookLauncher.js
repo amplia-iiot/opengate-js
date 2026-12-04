@@ -55,6 +55,10 @@ export default class NotebookLauncher extends BaseProvision {
         return this;
     }
 
+    /**
+     * Set the parameters passed to the notebook.
+     * @param {!Array} params - parameters passed to the notebook
+     */
     withParams(params) {
         checkType._checkArray(params, 'params');
         this._params = params;

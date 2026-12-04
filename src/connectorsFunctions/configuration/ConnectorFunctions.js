@@ -189,6 +189,10 @@ export default class ConnectorFunctions extends BaseProvision {
         return this;
     }
 
+    /**
+     * Add a south criteria to the connector function.
+     * @param {!string} criteria - south criteria to add
+     */
     addSouthCriteria(criteria) {
         if (typeof criteria !== 'string') throw new Error('South criteria must be a string');
 

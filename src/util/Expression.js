@@ -176,6 +176,7 @@ export default class Expression {
      *	    }
      *	  ]
      *	}
+     * @param {...object} args - expressions to combine
      * @return {object} This returns a json with the query of the logical operator "or" built.
      */
     static or(...args) {
@@ -205,6 +206,7 @@ export default class Expression {
      *	    }
      *	  ]
      *	}
+     * @param {...object} args - expressions to combine
      * @return {object} This returns a json with the query of the logical operator "and" built.
      */
     static and(...args) {

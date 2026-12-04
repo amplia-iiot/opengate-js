@@ -152,6 +152,10 @@ export default class SimpleBuilder extends BaseProvision {
         return this._allowedDatastreams;
     }
 
+    /**
+     * Load the builder from an entity in flattened format.
+     * @param {object} _flattenedEntityData - the entity, keyed by datastream identifier
+     */
     initFromFlattened(_flattenedEntityData) {
         let _this = this;
         if (_flattenedEntityData && Object.keys(_flattenedEntityData).length > 0) {
@@ -188,6 +192,10 @@ export default class SimpleBuilder extends BaseProvision {
         }
     }
 
+    /**
+     * Load the builder from an entity in JSON format.
+     * @param {object} _jsonEntityData - the entity, with its `provision` object
+     */
     initFromJson(_jsonEntityData) {
         let _this = this;
         var provision = {};

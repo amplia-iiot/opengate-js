@@ -7,6 +7,10 @@ import GenericFinder from '../../GenericFinder';
  * API.
  */
 export default class ConnectorFunctionsCatalog extends GenericFinder {
+    /**
+     * Reads the catalog of connector functions.
+     * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     */
     constructor(ogapi) {
         super(ogapi, 'connectorFunctions/provision/catalog', 'connectorFunctions', 'Connector functions not found');
     }

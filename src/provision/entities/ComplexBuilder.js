@@ -21,6 +21,10 @@ export default class ComplexBuilder extends SimpleBuilder {
         super(ogapi, resource, allowedDatastreams, definedSchemas, jsonSchemaValidator, timeout);
     }
 
+    /**
+     * Load the builder from an entity in flattened format.
+     * @param {object} _flattenedEntityData - the entity, keyed by datastream identifier
+     */
     initFromFlattened(_flattenedEntityData) {
         let _this = this;
         if (_flattenedEntityData && Object.keys(_flattenedEntityData).length > 0) {
@@ -68,6 +72,10 @@ export default class ComplexBuilder extends SimpleBuilder {
         }
     }
 
+    /**
+     * Load the builder from an entity in JSON format.
+     * @param {object} _jsonEntityData - the entity, with its `provision` object
+     */
     initFromJson(_jsonEntityData) {
         let _this = this;
         var provision = {};

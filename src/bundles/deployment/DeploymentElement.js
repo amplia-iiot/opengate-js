@@ -14,6 +14,13 @@ import parameterError from '../../util/parameterError';
  * This is the base object for everything you can do with a deployment element.
  */
 export default class DeploymentElement extends BaseProvision {
+    /**
+     * A file deployed with a bundle.
+     * @param {object} context - the bundle builder it belongs to
+     * @param {!InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} url - url of the bundle
+     * @param {function} [progressEvent] - called with the upload progress
+     */
     constructor(context, ogapi, url, progressEvent) {
         super(ogapi, url + '/deploymentElements');
         this._progressEvent = progressEvent;

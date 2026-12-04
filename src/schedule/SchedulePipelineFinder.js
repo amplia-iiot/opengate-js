@@ -28,6 +28,7 @@ export default class ScheduleHistoryFinder extends GenericFinder {
      * Download a complete list of scheduler history for the organization. This execute a GET http method
      * @test
      *   ogapi.newScheduleHistoryFinder().findByOrganization(organization).then().catch();
+     * @param {!string} organization - organization name
      * @return {Promise}
      */
     findByOrganization(organization) {
@@ -39,6 +40,8 @@ export default class ScheduleHistoryFinder extends GenericFinder {
      * Download a complete list of scheduler history for the organization. This execute a GET http method
      * @test
      *   ogapi.newScheduleHistoryFinder().findByOrganization(organization).then().catch();
+     * @param {!string} organization - organization name
+     * @param {!string} type - scheduler type
      * @return {Promise}
      */
     findByOrganizationAndType(organization, type) {
