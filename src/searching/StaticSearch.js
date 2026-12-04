@@ -13,6 +13,9 @@ export default class StaticSearch extends Search {
      * @param {!InternalOpenGateAPI} ogapi - this is configuration about Opengate North API.
      * @param {!string} url - this define a specific resource to make the search
      * @param {object} filter - this is the filter
+     * @param {number} [timeout] - timeout in milliseconds
+     * @param {string} [contentType] - which part of the catalog to read
+     * @param {object} [customFilters] - filters applied to the catalog on the client
      */
     constructor(ogapi, url, filter, timeout, contentType, customFilters) {
         super(ogapi, '/catalog' + url, filter, null, null, timeout);

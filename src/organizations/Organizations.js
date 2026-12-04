@@ -9,6 +9,7 @@ export default class Organizations extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {string} [url] - path appended to `/organizations`
      */
     constructor(ogapi, url) {
         super(ogapi, '/organizations' + (typeof url === 'undefined' ? '' : url));

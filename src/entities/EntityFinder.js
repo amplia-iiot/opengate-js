@@ -9,6 +9,9 @@ export default class EntityFinder extends ProvisionGenericFinder {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {string} [entity] - key of the entity in the response body. Defaults to `entity`
+     * @param {string} [error_not_found] - message of the error thrown when nothing is found. Defaults to `Entity not found`
+     * @param {string} [entitySource] - source the entities are read from. Defaults to `entities`
      */
     constructor(ogapi, entity, error_not_found, entitySource) {
         super(ogapi, 'organizations', entity || 'entity', error_not_found || 'Entity not found');

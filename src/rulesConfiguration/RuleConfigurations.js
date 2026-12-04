@@ -13,6 +13,10 @@ export default class RuleConfigurations extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} organization - organization the rule configuration belongs to
+     * @param {!string} channel - channel the rule configuration belongs to
+     * @param {string} [identifier] - identifier of the rule configuration, only to update one
+     * @param {object} [ruleConfigurationObj] - its current values, loaded into the builder when updating
      */
     constructor(ogapi, organization, channel, identifier, ruleConfigurationObj) {
         super(ogapi, '/organizations');

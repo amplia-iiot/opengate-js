@@ -17,7 +17,8 @@ export default class WPSearch extends BaseSearch {
      * @param {object} sort - this defined parameters to order the result of search
      * @param {object} group
      * @param {object} select
-     * @param {nubmer} timeout
+     * @param {number} timeout - timeout in milliseconds
+     * @param {object} [urlParams] - query parameters added to the request url
      */
     constructor(ogapi, url, filter, limit = { limit: {} }, sort, group, select, timeout, urlParams) {
         super(ogapi, url, timeout);

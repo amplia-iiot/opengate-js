@@ -22,6 +22,7 @@ export default class SimpleBuilder extends BaseProvision {
      * @param {!array} [allowedDatastreams] - Allowed datastreams to add into the new entity
      * @param {!array} [definedSchemas] - Jsonschema about all OpenGate specific types
      * @param {!Validator} [jsonSchemaValidator] - Json schema validator tool
+     * @param {number} [timeout] - timeout in milliseconds
      */
     constructor(ogapi, resource, allowedDatastreams, definedSchemas, jsonSchemaValidator, timeout) {
         super(ogapi, '/organizations/' + resource, timeout);

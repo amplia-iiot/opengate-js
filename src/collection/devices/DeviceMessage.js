@@ -12,6 +12,8 @@ export default class DeviceMessage extends Event {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {string} [resource] - unused: the resource is always `devices`
+     * @param {number} [timeout] - unused
      */
     constructor(ogapi, resource, timeout) {
         super();

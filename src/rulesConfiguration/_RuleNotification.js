@@ -65,7 +65,6 @@ export default class _RuleNotification {
     /**
      * Enables selected bearer
      * @param {string} bearerName
-     * @param {boolean} bearerEnabled
      * @returns {_RuleNotification}
      * @throws {Error}
      */

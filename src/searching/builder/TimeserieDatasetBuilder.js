@@ -31,6 +31,8 @@ export const aggregationTypes = [
 export default class TimeserieDatasetBuilder extends SearchBuilder {
     /**
      *	@param {!InternalOpenGateAPI} parent - Instance of our InternalOpenGateAPI
+     *	@param {!string} organization - organization the timeserie belongs to
+     *	@param {!string} timeserie - identifier of the timeserie
      */
     constructor(parent, organization, timeserie) {
         super(parent, {}, new FieldFinder(parent, BASE_URL, { organization: organization, timeserie: timeserie }));

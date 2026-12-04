@@ -509,7 +509,7 @@ export default class DeviceBuilder extends ComplexBuilder {
      * @param {!array} [allowedDatastreams] - Allowed datastreams to add into the new device
      * @param {!array} [definedSchemas] - Jsonschema about all OpenGate specific types
      * @param {!Validator} [jsonSchemaValidator] - Json schema validator tool
-     * @param {number} ms - timeout in milliseconds  
+     * @param {number} [timeout] - timeout in milliseconds
      */
 
     constructor(ogapi, organization, allowedDatastreams, definedSchemas, jsonSchemaValidator, timeout) {

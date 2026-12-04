@@ -22,7 +22,7 @@ export default class PeriodicityUpdateBuilder {
     /**
      * The operation will execute with a period that you must define with ExecuteEveryBuilder
      * @param {!Date} date - Date when operation will be executed
-     * @param {number or Date} end - When periodicity ends. By repetitions or by date
+     * @param {number|Date} end - When periodicity ends. By repetitions or by date
      * @throws {Error} throw error when date is not typeof Date
      * @return {ExecuteEvery}
      */
@@ -37,7 +37,7 @@ export default class PeriodicityUpdateBuilder {
     /**
      * The operation will execute with a period that you must define with ExecuteEachBuilder
      * @param {!Date} date - Date when operation will be executed
-     * @param {number or Date} end - When periodicity ends. By repetitions or by date
+     * @param {number|Date} end - When periodicity ends. By repetitions or by date
      * @throws {Error} throw error when date is not typeof Date
      * @return {ExecuteEach}
      */

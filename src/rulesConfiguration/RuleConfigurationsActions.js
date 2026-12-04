@@ -7,6 +7,8 @@ export default class RuleConfigurationsActions {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - this is configuration about Opengate North API.
+     * @param {!string} organization - organization the rule configuration belongs to
+     * @param {!string} channel - channel the rule configuration belongs to
      * @param {string} name - Identifier of the ryule configuration to operate
      */
     constructor(ogapi, organization, channel, name) {

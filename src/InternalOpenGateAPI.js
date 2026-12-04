@@ -490,17 +490,6 @@ export default class InternalOpenGateAPI {
     }
 
     /**
-     * This return a util to launch actions on a rule
-     * @param {!string} organization - organization name of the rule
-     * @param {!string} channel - channel name of the rule
-     * @param {!string} name - rule name
-     * @return {RuleConfigurationsActions}
-     */
-    // newRuleConfigurationsActions(organization, channel, name) {
-    //     return new RuleConfigurationsActions(this, organization, channel, name);
-    // }
-
-    /**
      * This return a util to find a certificate
      * @return {CertificateFinder}
      */

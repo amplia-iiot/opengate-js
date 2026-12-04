@@ -14,6 +14,7 @@ export default class Softwares extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} organization - organization the software belongs to
      */
     constructor(ogapi, organization) {
         super(ogapi, PRE_RESOURCE, undefined, ['name', 'version', 'type']);

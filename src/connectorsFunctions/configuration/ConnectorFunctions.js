@@ -17,6 +17,10 @@ export default class ConnectorFunctions extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} organization - organization the connector function belongs to
+     * @param {!string} channel - channel the connector function belongs to
+     * @param {string} [identifier] - identifier of the connector function, only to update one
+     * @param {object} [connectorFunctionsObj] - its current values, loaded into the builder when updating
      */
     constructor(ogapi, organization, channel, identifier, connectorFunctionsObj) {
         super(ogapi, '/organizations');

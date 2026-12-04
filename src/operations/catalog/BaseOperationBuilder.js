@@ -258,7 +258,7 @@ export default class BaseOperationBuilder {
      * The operation will execute with a period that you must define with ExecuteEveryBuilder
      * @param {!Date} date - Date when operation will be executed
      * @param {string} name - Name associated to periodicity
-     * @param {number or Date} end - When periodicity ends. By repetitions or by date
+     * @param {number|Date} end - When periodicity ends. By repetitions or by date
      * @param {boolean} active - If active is false, an operation is created in paused
      * @param {string} description - Description associated to periodicity
      * @throws {Error} throw error when date is not typeof Date
@@ -279,7 +279,7 @@ export default class BaseOperationBuilder {
      * The operation will execute with a period that you must define with ExecuteEachBuilder
      * @param {!Date} date - Date when operation will be executed
      * @param {string} name - Name associated to periodicity
-     * @param {number or Date} end - When periodicity ends. By repetitions or by date  
+     * @param {number|Date} end - When periodicity ends. By repetitions or by date  
      * @param {boolean} active - If active is false, an operation is created in paused
      * @param {string} description - Description associated to periodicity
      * @throws {Error} throw error when date is not typeof Date

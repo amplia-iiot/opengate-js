@@ -12,6 +12,7 @@ export const TOKEN_URL = '$_token';
 export default class EntitiesSearchBuilder extends SearchWithSummaryBuilder {
     /**
      *	@param {!InternalOpenGateAPI} parent - Instance of our InternalOpenGateAPI
+     *	@param {FieldFinder} [fieldFinder] - finds the searchable fields of the resource
      */
     constructor(parent, fieldFinder = new FieldFinder(parent, '/entities')) {
         super(

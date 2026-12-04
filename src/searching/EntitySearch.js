@@ -17,6 +17,8 @@ export default class EntitySearch extends Search {
      * @param {object} sort - this define parameters to order the result of search
      * @param {object} group - this define parameters to group
      * @param {object} select - this define fields to retrieve
+     * @param {number} [timeout] - timeout in milliseconds
+     * @param {object} [urlParams] - query parameters added to the request url
      */
     constructor(ogapi, url, filter, limit, sort, group, select, timeout, urlParams) {
         super(ogapi, url, filter, limit, sort, group, select, timeout, urlParams);

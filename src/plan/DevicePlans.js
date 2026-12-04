@@ -12,6 +12,7 @@ import _ from 'lodash';
 export default class DevicePlans extends BaseProvision {
     /**
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} organization - organization the device plans belongs to
      */
     constructor(ogapi, organization) {
         super(ogapi, '/organizations', undefined, ['name', 'flowRate']);

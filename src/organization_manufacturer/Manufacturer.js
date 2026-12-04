@@ -13,6 +13,7 @@ export default class Manufacturers extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} organization - organization the manufacturers belongs to
      */
     constructor(ogapi, organization) {
         // super(ogapi, "/manufacturers", undefined, ['identifier', 'name']);

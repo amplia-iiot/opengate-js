@@ -14,6 +14,8 @@ export default class TimeseriesFunction extends BaseProvision {
     /**
      * Constructor
      * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {string} [organization] - organization the function belongs to
+     * @param {string} [nameForUpdate] - current name of the function, only to update one
      */
     constructor(ogapi, organization, nameForUpdate) {
         super(ogapi, 'timeseries/provision/organizations');
