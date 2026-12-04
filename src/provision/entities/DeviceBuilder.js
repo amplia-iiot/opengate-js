@@ -5,7 +5,6 @@ import { SubscriberID } from './SubscriberBuilder';
 import { SubscriptionID } from './SubscriptionBuilder';
 import HttpStatus from 'http-status-codes';
 import q from 'q';
-import { JSONPath } from 'jsonpath-plus';
 import logger from '../../util/logger';
 
 const ID = 'provision.device.identifier';
@@ -212,19 +211,10 @@ class BoxBuilder {
                     })
                     .catch(errores => {
                         if (errores.statusCode === HttpStatus.BAD_REQUEST) {
-                            let ms = JSONPath({ path: '$..message', json: errores })[0];
-
-                            if (ms.includes('Entity duplicated')) {
-                                defer.reject({
-                                    errors: errores.data.errors,
-                                    statusCode: errores.statusCode
-                                });
-                            } else {
-                                defer.reject({
-                                    errors: errores.data.errors,
-                                    statusCode: errores.statusCode
-                                });
-                            }
+                            defer.reject({
+                                errors: errores.data && errores.data.errors,
+                                statusCode: errores.statusCode
+                            });
                         } else {
                             defer.reject({
                                 errors: errores.data,
@@ -234,7 +224,10 @@ class BoxBuilder {
                     });
             })
             .catch(err => {
-                err.data.errors.forEach(err => {
+                // Anything thrown above lands here too, not only HTTP errors: a throw from this handler
+                // would leave `defer` pending for ever.
+                const errors = (err && err.data && err.data.errors) || [];
+                errors.forEach(err => {
                     var error = err.description;
                     if (err.label) error += ':' + err.label;
                     defer.notify({
@@ -535,6 +528,8 @@ export default class DeviceBuilder extends ComplexBuilder {
      */
     create() {
         this._checkRequiredParameters();
+        // Without a key, BoxBuilder threw inside its promise chain and the promise never settled.
+        this._requireEntityKey();
         return new BoxBuilder(
             this._ogapi,
             this._composeElement(),
