@@ -11,6 +11,12 @@ import ByGeneric from './pattern/ByGeneric';
 import { TIME_FORMAT, DATE_FORMAT } from './../../../util/DATE_FORMAT';
 
 export default class PeriodicityUpdateBuilder {
+    /**
+     * Updates the periodicity of a periodic operation.
+     * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!string} taskId - identifier of the periodic task
+     * @param {!object} taskObj - the task as read from OpenGate
+     */
     constructor(ogapi, taskId, taskObj) {
         this._ogapi = ogapi;
         this._task = taskObj;

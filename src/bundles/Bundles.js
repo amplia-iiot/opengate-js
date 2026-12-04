@@ -282,6 +282,7 @@ export default class Bundles extends BaseProvision {
      *
      * @example
      *  ogapi.bundlesBuilder().newDeploymentElement()
+     * @param {function} [progressEvent] - called with the upload progress of the deployment element
      * @return {DeploymentElement}
      */
     addDeploymentElement(progressEvent) {

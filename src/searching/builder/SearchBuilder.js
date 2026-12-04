@@ -46,6 +46,7 @@ export default class SearchBuilder {
 
     /**
      * Return a promise which it will contains an array with fields recommended with only identifier
+     * @param {!string} input - partial field path, dot separated
      * @return {Promise}
      */
     findFields(input) {
@@ -54,6 +55,7 @@ export default class SearchBuilder {
 
     /**
      * Return a promise which it will contains an array with fields recommended with complete structure
+     * @param {!string} input - partial field path, dot separated
      * @return {Promise}
      */
     findAllFields(input) {
@@ -62,6 +64,7 @@ export default class SearchBuilder {
 
     /**
      * Return a promise which it will contains an string with the path of a field
+     * @param {!string} field - field identifier
      * @return {Promise}
      */
     findFieldPath(field) {

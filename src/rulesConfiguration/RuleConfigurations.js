@@ -290,6 +290,7 @@ export default class RuleConfigurations extends BaseProvision {
 
     /**
      * Update a Rule's parameters
+     * @param {Array} [newParameters] - the new parameters. Defaults to the ones set in the builder
      * @return {Promise}
      * @throws {Error}
      */

@@ -13,6 +13,10 @@ import logger from '../../../util/logger';
  * This is a base object that allows the user to create a CommsModule.
  */
 export default class CommsModuleMessage {
+    /**
+     * A communications module reported in a device message.
+     * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     */
     constructor(ogapi) {
         this._ogapi = ogapi;
         this._id = undefined;
@@ -109,6 +113,7 @@ export default class CommsModuleMessage {
 
     /**
      * Set the software attribute
+     * @param {Software} software - software of the communications module
      * @return {CommsModule}
      */
     withSoftware(software) {
@@ -129,6 +134,7 @@ export default class CommsModuleMessage {
 
     /**
      * Set the mobile attribute
+     * @param {!Mobile} mobile - mobile data of the communications module
      * @return {CommsModule}
      */
     withMobile(mobile) {
@@ -141,6 +147,7 @@ export default class CommsModuleMessage {
 
     /**
      * Set the subscriber attribute
+     * @param {!Subscriber} subscriber - subscriber of the communications module
      * @return {CommsModule}
      */
     withSubscriber(subscriber) {
@@ -153,6 +160,7 @@ export default class CommsModuleMessage {
 
     /**
      * Set the subscription attribute
+     * @param {!Subscription} subscription - subscription of the communications module
      * @return {CommsModule}
      */
     withSubscription(subscription) {

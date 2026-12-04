@@ -185,6 +185,10 @@ export default class BaseSearch {
         return filter;
     }
 
+    /**
+     * Stop an asynchronous paging in progress.
+     * @param {string} [message] - reason given to the paging callback
+     */
     cancelAsyncPaging(message) {
         if (typeof message === 'string' && message.length > 0) {
             this.cancel = message;

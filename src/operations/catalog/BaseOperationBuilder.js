@@ -423,6 +423,11 @@ export default class BaseOperationBuilder {
         }
     }
 
+    /**
+     * Set the value of one parameter of the operation.
+     * @param {!string} parameter - parameter name
+     * @param {*} value - parameter value
+     */
     withParameter(parameter, value) {
         if (this._config.parameters) {
             if (!this._build.parameters) {

@@ -16,6 +16,10 @@ import logger from '../../../util/logger';
  * This is a base object that allows the user to create an Event.
  */
 export default class Event {
+    /**
+     * An event in a device message.
+     * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     */
     constructor(ogapi) {
         this._ogapi = ogapi;
         this._event_id = undefined;
@@ -307,6 +311,7 @@ export default class Event {
 
     /**
      * Set the cpuUsage attribute
+     * @param {!Usage} cpuUsage - CPU usage
      * @return {Event}
      */
     withCpuUsage(cpuUsage) {
@@ -319,6 +324,7 @@ export default class Event {
 
     /**
      * Set the Ram attribute
+     * @param {!Storage} ram - RAM usage
      * @return {Event}
      */
     withRam(ram) {
@@ -331,6 +337,7 @@ export default class Event {
 
     /**
      * Set the volatilStorage attribute
+     * @param {!Storage} volatilStorage - volatile storage usage
      * @return {Event}
      */
     withVolatilStorage(volatilStorage) {
@@ -343,6 +350,7 @@ export default class Event {
 
     /**
      * Set the nonVolatilStorage attribute
+     * @param {!Storage} nonVolatilStorage - non-volatile storage usage
      * @return {Event}
      */
     withNonVolatilStorage(nonVolatilStorage) {
@@ -355,6 +363,7 @@ export default class Event {
 
     /**
      * Set the powerSupply attribute
+     * @param {!PowerSupply} powerSupply - power supply data
      * @return {Event}
      */
     withPowerSupply(powerSupply) {
@@ -367,6 +376,7 @@ export default class Event {
 
     /**
      * Set the powerSupply attribute
+     * @param {!CommsModuleMessage} communicationsModules - communications module data
      * @return {Event}
      */
     withCommsModule(communicationsModules) {

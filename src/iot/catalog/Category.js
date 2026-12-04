@@ -18,6 +18,10 @@ export default class Category {
         this._datastreams = datastreams ? datastreams : [];
     }
 
+    /**
+     * Set the name attribute
+     * @param {!string} name - category name, up to 100 characters
+     */
     withName(name) {
         this._isValidString(name, 'name', 100);
         this._name = name;

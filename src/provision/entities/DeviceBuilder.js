@@ -10,6 +10,15 @@ import logger from '../../util/logger';
 const ID = 'provision.device.identifier';
 
 class BoxBuilder {
+    /**
+     * Provisions a device together with its subscribers and subscriptions.
+     * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!object} obj - the entity to provision
+     * @param {!string} url - provision url
+     * @param {!string} key - identifier datastream of the entity
+     * @param {object} [urlParameters] - query parameters of the request
+     * @param {number} [timeout] - timeout in milliseconds
+     */
     constructor(ogapi, obj, url, key, urlParameters, timeout) {
         let _this = this;
         let subscribers = {};
@@ -381,6 +390,11 @@ class BoxBuilder {
         return defer.promise;
     }
 
+    /**
+     * Delete the device, notifying the progress.
+     * @param {object} defered - deferred notified with the progress
+     * @param {number} percentage - progress reported when done
+     */
     delete(defered, percentage) {
         let _this = this;
         return this._ogapi.Napi.delete(this._urlWithKey()).then(res => {
@@ -395,6 +409,13 @@ class BoxBuilder {
 }
 
 class WrapperBuilder {
+    /**
+     * Provisions one subscriber or subscription of a device.
+     * @param {InternalOpenGateAPI} ogapi - Reference to the API object.
+     * @param {!object} obj - the entity to provision
+     * @param {!string} url - provision url
+     * @param {!string} key - identifier datastream of the entity
+     */
     constructor(ogapi, obj, url, key) {
         this._obj = obj;
         this._url = url;
@@ -420,6 +441,11 @@ class WrapperBuilder {
             });
     }
 
+    /**
+     * Create or update the entity, notifying the progress.
+     * @param {object} defered - deferred notified with the progress
+     * @param {number} percentage - progress reported when done
+     */
     execute(defered, percentage) {
         let defer = q.defer();
         let _this = this;
@@ -480,6 +506,11 @@ class WrapperBuilder {
         }
     }
 
+    /**
+     * Delete the entity if it was created, notifying the progress.
+     * @param {object} defered - deferred notified with the progress
+     * @param {number} percentage - progress reported when done
+     */
     delete(defered, percentage) {
         let _this = this;
         if (this._created) {

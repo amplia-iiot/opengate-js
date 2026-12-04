@@ -25,6 +25,7 @@ export default class ImageExecutionFinder extends GenericFinder {
      * Download a complete list of image executions for the organization. This executes a GET HTTP method.
      * @test
      *   ogapi.newImageExecutionFinder().findByOrganization(organization).then().catch();
+     * @param {!string} organization - organization name
      * @return {Promise}
      */
     findByOrganization(organization) {

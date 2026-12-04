@@ -25,6 +25,7 @@ export default class PipelineFinder extends GenericFinder {
      * Download a complete list of pipelines for the organization. This executes a GET HTTP method.
      * @test
      *   ogapi.newSchedulePipelineFinder().findByOrganization(organization).then().catch();
+     * @param {!string} organization - organization name
      * @return {Promise}
      */
     findByOrganization(organization) {

@@ -25,6 +25,7 @@ export default class RestRequestFinder extends GenericFinder {
      * Download a complete list of REST requests for the organization. This executes a GET HTTP method.
      * @test
      *   ogapi.newScheduleRestRequestFinder().findByOrganization(organization).then().catch();
+     * @param {!string} organization - organization name
      * @return {Promise}
      */
     findByOrganization(organization) {
