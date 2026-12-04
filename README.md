@@ -368,11 +368,12 @@ name collapses the type to that class for every subclass. A regression test
 
 ## Documentation
 
-The published reference lives at **[documentation.opengate.es/libs/ogapi-docs](https://documentation.opengate.es/libs/ogapi-docs/index.html)**, and it is generated from this repository: the reference documentation **is** the JSDoc in `src/`. `tools/apidoc` turns it into a neutral API model and into the `.d.ts` files, so a wording fix belongs in `src/` and never downstream — see [tools/apidoc/README.md](tools/apidoc/README.md).
+The published reference lives at **[documentation.opengate.es/libs/ogapi-docs](https://documentation.opengate.es/libs/ogapi-docs/index.html)**, and the reference documentation **is** the JSDoc in `src/`. `tools/apidoc` turns it into a neutral API model and into the `.d.ts` files, so a wording fix belongs in `src/` and never downstream — see [tools/apidoc/README.md](tools/apidoc/README.md).
+
+The pages themselves are rendered by the documentation site's own repository, from the JSDoc of the published `opengate-js` release it pins. Nothing here generates them, so a fix in `src/` reaches the site once it is released and the site moves its pin.
 
 ```bash
 yarn apidoc          # build/api-model.json and types/
-yarn docs:relearn    # Markdown for the documentation site
 ```
 
 ## Development
