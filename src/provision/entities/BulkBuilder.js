@@ -2,6 +2,7 @@
 
 import BaseProvision from '../BaseProvision';
 import q from 'q';
+import OpenGateError from '../../util/OpenGateError';
 
 /**
  * This class provides the bulk create, update, patch, and delete operations shared by the CSV and JSON bulk
@@ -134,10 +135,10 @@ export default class BulkBuilder extends BaseProvision {
                 } else if (statusCode === 204) {
                     defer.resolve(response);
                 } else {
-                    defer.reject({
+                    defer.reject(new OpenGateError({
                         errors: response.data.errors,
                         statusCode: response.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

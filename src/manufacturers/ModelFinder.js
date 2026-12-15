@@ -6,6 +6,7 @@ import HttpStatus from 'http-status-codes';
 
 // import { MANUFACTURERS_RESOURCE } from './Manufacturer';
 import { MODELS_RESOURCE } from './Model';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This class allows you to make GET requests to the hardware models resource in the OpenGate North API.
@@ -106,10 +107,10 @@ export default class ModelFinder extends ProvisionGenericFinder {
             .get(this._composeUrl(), undefined, this._getExtraHeaders(), this._getUrlParameters(), true)
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         data: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     defered.resolve({
                         data: req,

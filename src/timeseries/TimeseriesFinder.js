@@ -4,6 +4,7 @@ import q from 'q';
 import GenericFinder from '../GenericFinder';
 import HttpStatus from 'http-status-codes';
 import parameterError from '../util/parameterError';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This class performs GET requests against the timeseries resource in the OpenGate North API.
@@ -89,10 +90,10 @@ export default class TimeseriesFinder extends GenericFinder {
                     });
 
                     if (!timeserieId) {
-                        defered.reject({
+                        defered.reject(new OpenGateError({
                             error: _error_not_found,
                             statusCode: HttpStatus.NOT_FOUND
-                        });
+                        }));
                     } else {
                         _this._withId(organization + '/' + timeserieId);
 
@@ -107,10 +108,10 @@ export default class TimeseriesFinder extends GenericFinder {
                             )
                             .then(req => {
                                 if (req.statusCode === 204) {
-                                    defered.reject({
+                                    defered.reject(new OpenGateError({
                                         error: _error_not_found,
                                         statusCode: HttpStatus.NOT_FOUND
-                                    });
+                                    }));
                                 } else {
                                     if (req.body) {
                                         var data = req.body[_entity] && req.body.provision ? req.body : req.body[_entity];
@@ -136,10 +137,10 @@ export default class TimeseriesFinder extends GenericFinder {
                             });
                     }
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         error: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 }
             })
             .catch(error => {

@@ -6,6 +6,7 @@ import q from 'q';
 import HttpStatus from 'http-status-codes';
 
 import { MIME_TYPES_ENUM } from './MIME_TYPES_ENUM';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This class allows making GET requests to the certificate resource in the OpenGate North API.
@@ -87,10 +88,10 @@ export default class CertificateFinder extends ProvisionGenericFinder {
             .get(this._downloadUrl(), undefined, this._getExtraHeaders(), this._getUrlParameters())
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         data: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     defered.resolve({
                         data: req,

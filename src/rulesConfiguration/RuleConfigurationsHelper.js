@@ -3,6 +3,7 @@
 import GenericFinder from '../GenericFinder';
 import q from 'q';
 import HttpStatus from 'http-status-codes';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This class allows you to make GET requests to the RuleConfigurationsHelper resource in the OpenGate North API.
@@ -57,10 +58,10 @@ export default class RuleConfigurationsHelper extends GenericFinder {
             .get(this._composeUrl(), undefined, this._getExtraHeaders(), this._getUrlParameters())
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         error: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     defered.resolve({
                         data: req,

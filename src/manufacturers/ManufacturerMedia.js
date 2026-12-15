@@ -2,6 +2,7 @@
 
 import q from 'q';
 import BaseProvision from '../provision/BaseProvision';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This is a base object that contains everything you can do with ManufacturerMedia.
@@ -142,7 +143,7 @@ export default class ManufacturerMedia extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: [
                             {
                                 code: res.statusCode,
@@ -150,7 +151,7 @@ export default class ManufacturerMedia extends BaseProvision {
                             }
                         ],
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

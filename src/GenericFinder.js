@@ -2,6 +2,7 @@
 
 import q from 'q';
 import HttpStatus from 'http-status-codes';
+import OpenGateError from './util/OpenGateError';
 
 /**
  * This class allows making GET requests to a resource in the OpenGate North API.
@@ -89,10 +90,10 @@ export default class GenericFinder {
             .get(this._composeUrl(), undefined, this._getExtraHeaders(), this._getUrlParameters(), false, this._getServiceBaseURL())
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         error: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     if (req.body) {
                         var data = req.body[_entity] && req.body.provision ? req.body : req.body[_entity];
@@ -143,10 +144,10 @@ export default class GenericFinder {
             )
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         data: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     defered.resolve({
                         data: req,

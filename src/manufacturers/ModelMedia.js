@@ -5,6 +5,7 @@ import BaseProvision from '../provision/BaseProvision';
 
 import { MANUFACTURERS_RESOURCE } from './Manufacturer';
 import { MODELS_RESOURCE } from './Model';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This is a base object that contains everything you can do with ModelMedia.
@@ -157,7 +158,7 @@ export default class ModelMedia extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: [
                             {
                                 code: res.statusCode,
@@ -165,7 +166,7 @@ export default class ModelMedia extends BaseProvision {
                             }
                         ],
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

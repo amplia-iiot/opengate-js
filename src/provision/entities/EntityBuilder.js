@@ -12,6 +12,7 @@ import SubscriptionBuilder from './SubscriptionBuilder';
 import CsvBulkBuilder from './CsvBulkBuilder';
 import JsonFlattenedBulkBuilder from './JsonFlattenedBulkBuilder';
 import JsonBulkBuilder from './JsonBulkBuilder';
+import OpenGateError from '../../util/OpenGateError';
 
 const jsonSchemaValidator = new Ajv();
 const ERROR_ORGANIZATION = 'Parameters organization must be defined';
@@ -63,10 +64,10 @@ export default class EntityBuilder {
             })
             .then(function (data) {
                 if (data.statusCode !== 200) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         data: 'OGAPI_DATASTREAM_NOT_FOUND',
                         statusCode: 204
-                    });
+                    }));
                 }
                 _this
                     ._getJsonPathElements()

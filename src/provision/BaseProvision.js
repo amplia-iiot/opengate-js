@@ -2,6 +2,7 @@
 
 import q from 'q';
 import logger from '../util/logger';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This is an abstract class; it must be extended by another class that defines the specific actions of a given
@@ -97,10 +98,10 @@ export default class BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -138,10 +139,10 @@ export default class BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -167,10 +168,10 @@ export default class BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -212,10 +213,10 @@ export default class BaseProvision {
                         statusCode: res.status
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -243,10 +244,10 @@ export default class BaseProvision {
                         statusCode: res.status
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -270,10 +271,10 @@ export default class BaseProvision {
                         statusCode: res.status
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -313,7 +314,7 @@ export default class BaseProvision {
                     defered.resolve(response);
                 } else {
                     response.errors = res.errors;
-                    defered.reject(response);
+                    defered.reject(OpenGateError.from(response));
                 }
             })
             .catch(error => {
@@ -353,7 +354,7 @@ export default class BaseProvision {
                     defered.resolve(response);
                 } else {
                     response.errors = res.errors;
-                    defered.reject(response);
+                    defered.reject(OpenGateError.from(response));
                 }
             })
             .catch(error => {

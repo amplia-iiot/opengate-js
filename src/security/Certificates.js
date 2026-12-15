@@ -4,6 +4,7 @@ import Security from './Security';
 import q from 'q';
 import { ADMINISTRATIVE_STATE_ENUM } from './ADMINISTRATIVE_STATE_ENUM';
 import { USAGES_ENUM } from './USAGES_ENUM';
+import OpenGateError from '../util/OpenGateError';
 const max_length_name = 50;
 const max_length_id = 50;
 const max_length_description = 200;
@@ -257,10 +258,10 @@ export default class Certificates extends Security {
                         statusCode: statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: response.errors,
                         statusCode: statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

@@ -3,8 +3,12 @@
 import InternalOpenGateAPI from './src/InternalOpenGateAPI';
 import NorthAmpliaREST from './src/util/NorthAmpliaREST';
 import SouthAmpliaREST from './src/util/SouthAmpliaREST';
+import OpenGateError from './src/util/OpenGateError';
 
 export default class OpenGateAPI extends InternalOpenGateAPI {
+    /** The class every rejection of this library is an instance of: `error instanceof OpenGateAPI.OpenGateError`. */
+    static OpenGateError = OpenGateError;
+
     constructor(_options) {
         super(new NorthAmpliaREST(_options), new SouthAmpliaREST(_options), _options);
     }

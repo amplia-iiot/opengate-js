@@ -14,6 +14,7 @@ import { createServer } from 'node:http';
 
 import NorthAmpliaREST from '../../../src/util/NorthAmpliaREST';
 import SouthAmpliaREST from '../../../src/util/SouthAmpliaREST';
+import OpenGateError from '../../../src/util/OpenGateError';
 
 let server;
 let origin;
@@ -113,14 +114,17 @@ describe('a rejected response', () => {
         });
     });
 
-    // Characterisation, not endorsement: a rejection is a plain object, so it carries no stack and
-    // fails `instanceof Error`. Changing that is a deliberate, separate, breaking change.
-    it('rejects with a plain object rather than an Error', async () => {
+    // Since 17.0.0 a rejection is an OpenGateError: an Error with a stack, and still the same
+    // enumerable fields as the plain objects of earlier versions.
+    it('rejects with an OpenGateError that keeps the old fields', async () => {
         try {
             await api().get('missing', undefined, undefined, undefined, false, 'base');
             throw new Error('should have rejected');
         } catch (error) {
-            expect(error).not.toBeInstanceOf(Error);
+            expect(error).toBeInstanceOf(Error);
+            expect(error).toBeInstanceOf(OpenGateError);
+            expect(error.name).toBe('OpenGateError');
+            expect(typeof error.stack).toBe('string');
             expect(Object.keys(error).sort()).toEqual(['data', 'headers', 'statusCode']);
         }
     });

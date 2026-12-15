@@ -1,6 +1,7 @@
 'use strict';
 
 import q from 'q';
+import OpenGateError from '../util/OpenGateError';
 
 export default class PeriodicityActions {
     /**
@@ -72,7 +73,7 @@ export default class PeriodicityActions {
                 if (response.statusCode === 200) {
                     defered.resolve({ statusCode: response.statusCode, data: { id: this._id } });
                 } else {
-                    defered.reject({ errors: response.errors, statusCode: response.statusCode });
+                    defered.reject(new OpenGateError({ errors: response.errors, statusCode: response.statusCode }));
                 }
             })
             .catch(error => {
@@ -119,7 +120,7 @@ export default class PeriodicityActions {
                                 });
                             break;
                         default:
-                            defered.reject({ errors: 'Not implemented action: ' + action });
+                            defered.reject(new OpenGateError({ errors: 'Not implemented action: ' + action }));
                     }
                 }
             })
@@ -221,7 +222,7 @@ export default class PeriodicityActions {
                     if (response.status === 200) {
                         defered.resolve(response);
                     } else {
-                        defered.reject({ errors: response.errors, statusCode: response.status });
+                        defered.reject(new OpenGateError({ errors: response.errors, statusCode: response.status }));
                     }
                 }
             })
@@ -238,6 +239,6 @@ export default class PeriodicityActions {
         if (!error.data.errors) {
             error.data.errors = [typeof error === 'string' ? { message: error } : error];
         }
-        return error;
+        return OpenGateError.from(error);
     }
 }

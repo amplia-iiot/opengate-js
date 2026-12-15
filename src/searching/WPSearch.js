@@ -3,6 +3,7 @@
 import BaseSearch from './BaseSearch';
 import q from 'q';
 import logger from '../util/logger';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This class extends BaseSearch and allows requests to be made to any available resource in the OpenGate North
@@ -42,10 +43,10 @@ export default class WPSearch extends BaseSearch {
         function loadAll() {
             if (_this.cancel || typeof _this.cancel === 'string') {
                 var message = typeof _this.cancel === 'string' ? _this.cancel : 'Cancel process';
-                defered.reject({
+                defered.reject(new OpenGateError({
                     data: message,
                     statusCode: 403
-                });
+                }));
             } else {
                 _this._ogapi.Napi._searchPost(_this._resource, filter, _this._timeout, _this._getExtraHeaders(), _this._getUrlParameters())
                     .then(response => {
@@ -83,10 +84,10 @@ export default class WPSearch extends BaseSearch {
                                     statusCode: 200
                                 });
                             } else
-                                defered.reject({
+                                defered.reject(new OpenGateError({
                                     data: body,
                                     statusCode: statusCode
-                                });
+                                }));
                         }
                     })
                     .catch(error => {

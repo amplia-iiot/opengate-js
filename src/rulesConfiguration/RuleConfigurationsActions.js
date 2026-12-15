@@ -2,6 +2,7 @@
 
 import q from 'q';
 import moment from 'moment';
+import OpenGateError from '../util/OpenGateError';
 
 export default class RuleConfigurationsActions {
     /**
@@ -94,7 +95,7 @@ export default class RuleConfigurationsActions {
                 } else if (res.statusCode === 200) {
                     defered.resolve({ statusCode: res.statusCode });
                 } else {
-                    defered.reject({ errors: res.errors, statusCode: res.statusCode });
+                    defered.reject(new OpenGateError({ errors: res.errors, statusCode: res.statusCode }));
                 }
             })
             .catch(error => {
