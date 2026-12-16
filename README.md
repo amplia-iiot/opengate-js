@@ -43,10 +43,28 @@ try {
 }
 ```
 
-Note that a rejection is a plain object today, not an `Error`. That is a known wart, on the list for the next major version.
-It does carry a readable `message` and `toString()`, such as `HTTP 400: <the platform's first error>`, so
-`.catch(e => show(e.message || e))` shows text rather than `[object Object]`. Both are non-enumerable: the object serialises
-and spreads as before.
+Since 17.0.0 every rejection is an `OpenGateError`, a subclass of `Error`: it has a stack trace and passes
+`instanceof Error`. It keeps the fields earlier versions rejected with as its own enumerable properties (`statusCode`,
+`data`, `headers`, and wherever they were set, `errors`, `error`, `code`, `reason`, `cause`), so it serialises, spreads and
+lists its keys exactly as the plain object did. Its `message` is readable, such as `HTTP 400: <the platform's first error>`,
+and `toString()` returns that text alone. `message` is worked out from those fields and is not an own property, so a walk
+over the object's own keys (a JSONPath `$..message`, say) finds only the platform's errors, as with 15.x:
+
+```js
+const OpenGateAPI = require('opengate-js'); // or: import OpenGateAPI, { OpenGateError } from 'opengate-js'
+
+try {
+    await ogapi.newDeviceFinder().findByOrganizationAndId('my-organization', 'unknown');
+} catch (error) {
+    error instanceof OpenGateAPI.OpenGateError; // true
+    error.message; // 'HTTP 404: ...'
+}
+```
+
+Upgrading from 16.x: code that told a platform failure from a JavaScript error with `instanceof Error`, `_.isError`,
+`_.isPlainObject` or by the presence of `message` / `stack` now takes the other branch; check for
+`instanceof OpenGateAPI.OpenGateError` (or `statusCode`) instead. A few rejections are still strings (some
+operation and datastream checks): those are unchanged. Errors thrown synchronously by the builders were already `Error`s.
 
 When no answer arrives at all, `statusCode` is `500` and `data` holds a generic message, as it always has. Two more fields say
 what actually happened:

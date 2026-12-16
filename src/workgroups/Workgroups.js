@@ -3,6 +3,7 @@
 import q from 'q';
 import BaseProvision from '../provision/BaseProvision';
 import parameterError from '../util/parameterError';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This is a base object that contains all you can do about workgroups.
@@ -112,10 +113,10 @@ export default class Workgroups extends BaseProvision {
                         statusCode: res.status
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

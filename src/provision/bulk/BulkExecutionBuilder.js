@@ -2,6 +2,7 @@
 
 import BaseProvision from '../BaseProvision';
 import q from 'q';
+import OpenGateError from '../../util/OpenGateError';
 export const TYPES = {
     xls: 'application/vnd.ms-excel',
     xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -113,10 +114,10 @@ export default class BulkExecutionBuilder extends BaseProvision {
                         defer.resolve(response);
                         break;
                     default:
-                        defer.reject({
+                        defer.reject(new OpenGateError({
                             errors: response.data.errors,
                             statusCode: response.statusCode
-                        });
+                        }));
                         break;
                 }
             })

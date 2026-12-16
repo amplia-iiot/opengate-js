@@ -9,6 +9,7 @@ import { MODE_VALIDATORS_ENUM } from './MODE_VALIDATORS_ENUM';
 import q from 'q';
 import BaseProvision from '../../provision/BaseProvision';
 import parameterError from '../../util/parameterError';
+import OpenGateError from '../../util/OpenGateError';
 
 /**
  * This is the base object for everything you can do with a deployment element.
@@ -507,7 +508,7 @@ export default class DeploymentElement extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: [
                             {
                                 code: res.statusCode,
@@ -515,7 +516,7 @@ export default class DeploymentElement extends BaseProvision {
                             }
                         ],
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

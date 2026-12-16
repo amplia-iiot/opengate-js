@@ -6,6 +6,7 @@ export const URL = 'timeseries/provision/organizations';
 import checkType from '../util/formats/check_types';
 import { VALUE_TYPES_ENUM } from './TYPES_ENUM';
 import parameterError from '../util/parameterError';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This is a base object that contains everything you can do with TimeseriesFunction.
@@ -206,10 +207,10 @@ export default class TimeseriesFunction extends BaseProvision {
                         defer.resolve(response);
                         break;
                     default:
-                        defer.reject({
+                        defer.reject(new OpenGateError({
                             errors: response.data.errors,
                             statusCode: response.statusCode
-                        });
+                        }));
                         break;
                 }
             })
@@ -252,10 +253,10 @@ export default class TimeseriesFunction extends BaseProvision {
                         defer.resolve(response);
                         break;
                     default:
-                        defer.reject({
+                        defer.reject(new OpenGateError({
                             errors: response.data.errors,
                             statusCode: response.statusCode
-                        });
+                        }));
                         break;
                 }
             })
@@ -283,10 +284,10 @@ export default class TimeseriesFunction extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

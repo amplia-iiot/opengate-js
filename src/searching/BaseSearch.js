@@ -2,6 +2,7 @@
 
 import q from 'q';
 import logger from '../util/logger';
+import OpenGateError from '../util/OpenGateError';
 
 const LIMIT_SIZE_DEF_VALUE = 1000;
 
@@ -204,10 +205,10 @@ export default class BaseSearch {
         function loadAll() {
             if (_this.cancel || typeof _this.cancel === 'string') {
                 var message = typeof _this.cancel === 'string' ? _this.cancel : 'Cancel process';
-                defered.reject({
+                defered.reject(new OpenGateError({
                     data: message,
                     statusCode: 403
-                });
+                }));
             } else {
                 _this._ogapi.Napi._searchPost(
                     _this._resource,
@@ -253,10 +254,10 @@ export default class BaseSearch {
                                     statusCode: 200
                                 });
                             } else
-                                defered.reject({
+                                defered.reject(new OpenGateError({
                                     data: body,
                                     statusCode: statusCode
-                                });
+                                }));
                         }
                     })
                     .catch(error => {

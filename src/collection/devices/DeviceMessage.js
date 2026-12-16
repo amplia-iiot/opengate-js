@@ -4,6 +4,7 @@ import q from 'q';
 import Event from './collect/Event';
 import Datastream from '../devices/collect/Datastreams';
 import parameterError from '../../util/parameterError';
+import OpenGateError from '../../util/OpenGateError';
 /**
  * This is a base object that contains methods to send unstructured IoT information to be processed and collected
  * by the platform.
@@ -149,7 +150,7 @@ export default class DeviceMessage extends Event {
 
         q.all(boxPromises)
             .catch(function (errores) {
-                defered.reject({ errors: errores, statusCode: 400 });
+                defered.reject(new OpenGateError({ errors: errores, statusCode: 400 }));
             })
             .done(function (response) {
                 defered.resolve({ statusCode: 201 });

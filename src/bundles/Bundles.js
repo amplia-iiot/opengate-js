@@ -5,6 +5,7 @@ import DeploymentElement from './deployment/DeploymentElement';
 import q from 'q';
 import BaseProvision from '../provision/BaseProvision';
 import parameterError from '../util/parameterError';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This is the base object for everything you can do with bundles.
@@ -214,7 +215,7 @@ export default class Bundles extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: [
                             {
                                 code: res.statusCode,
@@ -222,7 +223,7 @@ export default class Bundles extends BaseProvision {
                             }
                         ],
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -260,7 +261,7 @@ export default class Bundles extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: [
                             {
                                 code: res.statusCode,
@@ -268,7 +269,7 @@ export default class Bundles extends BaseProvision {
                             }
                         ],
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -420,7 +421,7 @@ export default class Bundles extends BaseProvision {
                 if (response.statusCode === 204) {
                     super.create().then(onCreateBundle).catch(onCreateBundleError);
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: [
                             {
                                 code: 204,
@@ -428,14 +429,14 @@ export default class Bundles extends BaseProvision {
                             }
                         ],
                         statusCode: 400
-                    });
+                    }));
                 }
             })
             .catch(err => {
                 if (err.statusCode === 404) {
                     super.create().then(onCreateBundle).catch(onCreateBundleError);
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: [
                             {
                                 code: 204,
@@ -443,7 +444,7 @@ export default class Bundles extends BaseProvision {
                             }
                         ],
                         statusCode: 400
-                    });
+                    }));
                 }
             });
 
@@ -474,7 +475,7 @@ export default class Bundles extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: [
                             {
                                 code: res.statusCode,
@@ -482,7 +483,7 @@ export default class Bundles extends BaseProvision {
                             }
                         ],
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

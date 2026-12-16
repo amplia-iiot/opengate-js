@@ -6,6 +6,7 @@ import { SubscriptionID } from './SubscriptionBuilder';
 import HttpStatus from 'http-status-codes';
 import q from 'q';
 import logger from '../../util/logger';
+import OpenGateError from '../../util/OpenGateError';
 
 const ID = 'provision.device.identifier';
 
@@ -188,10 +189,10 @@ class BoxBuilder {
                                             statusCode: res.statusCode
                                         });
                                     } else {
-                                        defer.reject({
+                                        defer.reject(new OpenGateError({
                                             errors: res.errors,
                                             statusCode: res.statusCode
-                                        });
+                                        }));
                                     }
                                 }
                             );
@@ -211,24 +212,24 @@ class BoxBuilder {
                                     statusCode: res.statusCode
                                 });
                             } else {
-                                defer.reject({
+                                defer.reject(new OpenGateError({
                                     errors: res.errors,
                                     statusCode: res.statusCode
-                                });
+                                }));
                             }
                         }
                     })
                     .catch(errores => {
                         if (errores.statusCode === HttpStatus.BAD_REQUEST) {
-                            defer.reject({
+                            defer.reject(new OpenGateError({
                                 errors: errores.data && errores.data.errors,
                                 statusCode: errores.statusCode
-                            });
+                            }));
                         } else {
-                            defer.reject({
+                            defer.reject(new OpenGateError({
                                 errors: errores.data,
                                 statusCode: errores.statusCode
-                            });
+                            }));
                         }
                     });
             })
@@ -311,10 +312,10 @@ class BoxBuilder {
                             statusCode: res.statusCode
                         });
                     } else {
-                        defer.reject({
+                        defer.reject(new OpenGateError({
                             errors: res.errors,
                             statusCode: res.statusCode
-                        });
+                        }));
                     }
                 });
             })
@@ -376,10 +377,10 @@ class BoxBuilder {
                             statusCode: res.statusCode
                         });
                     } else {
-                        defer.reject({
+                        defer.reject(new OpenGateError({
                             errors: res.errors,
                             statusCode: res.statusCode
-                        });
+                        }));
                     }
                 });
             })
@@ -498,10 +499,10 @@ class WrapperBuilder {
                         type: 'warning',
                         percentage: percentage
                     });
-                    defer.reject({
+                    defer.reject(new OpenGateError({
                         entity: _this._key,
                         message: 'OGAPI_SOMETHING_WRONG_CREATING'
-                    });
+                    }));
                 });
         }
     }

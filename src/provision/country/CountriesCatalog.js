@@ -5,6 +5,7 @@ import { JSONPath } from 'jsonpath-plus';
 import q from 'q';
 import HttpStatus from 'http-status-codes';
 import parameterError from '../../util/parameterError';
+import OpenGateError from '../../util/OpenGateError';
 /**
  * This class allows making GET requests to the countries catalog resource in OpenGate North API.
  *
@@ -67,10 +68,10 @@ export default class CountriesCatalog extends ProvisionGenericFinder {
             .get(this._composeUrl(), undefined, this._getExtraHeaders(), this._getUrlParameters(), false, this._getServiceBaseURL())
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         error: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     var data = (JSONPath({ path: '$.' + _this.__filter.ds + '._current.value', json: req.body }) || [])[0];
                     defered.resolve({

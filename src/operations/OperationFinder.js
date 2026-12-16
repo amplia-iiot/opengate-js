@@ -3,6 +3,7 @@
 import GenericFinder from '../GenericFinder';
 
 import q from 'q';
+import OpenGateError from '../util/OpenGateError';
 
 const LIMIT_START_DEF_VALUE = 1;
 const LIMIT_SIZE_DEF_VALUE = 10;
@@ -53,9 +54,9 @@ export default class OperationFinder extends GenericFinder {
                 var data = response.data;
                 if (!data || Object.keys(data).length == 0) {
                     //BUG http://cm.amplia.es/jira/browse/ODMQA-1057
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: _this._error_not_found
-                    });
+                    }));
                 } else {
                     _this._id = response.data.taskId;
                     _this._baseUrl = 'operation/tasks';

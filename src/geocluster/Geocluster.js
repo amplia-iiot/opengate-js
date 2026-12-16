@@ -4,6 +4,7 @@ import q from 'q';
 import BaseProvision from '../provision/BaseProvision';
 import checkType from '../util/formats/check_types';
 import parameterError from '../util/parameterError';
+import OpenGateError from '../util/OpenGateError';
 
 const IDENTIFIER_PATTERN = '^[A-Za-z0-9_.-]+$';
 
@@ -232,10 +233,10 @@ export default class Geocluster extends BaseProvision {
                         statusCode: res.statusCode || res.status
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

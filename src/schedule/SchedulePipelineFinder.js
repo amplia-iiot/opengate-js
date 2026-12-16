@@ -3,6 +3,7 @@
 import q from 'q';
 import HttpStatus from 'http-status-codes';
 import GenericFinder from '../GenericFinder';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This class allows making GET requests to the planner resource of the OpenGate North API.
@@ -54,10 +55,10 @@ export default class ScheduleHistoryFinder extends GenericFinder {
             .get(this._composeUrl(), undefined, this._getExtraHeaders(), this._getUrlParameters(), false, this._getServiceBaseURL())
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         data: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     let finalData = req.body.filter(historyTmp => historyTmp.type === type);
 
@@ -67,10 +68,10 @@ export default class ScheduleHistoryFinder extends GenericFinder {
                             statusCode: req.statusCode
                         });
                     } else {
-                        defered.reject({
+                        defered.reject(new OpenGateError({
                             data: _error_not_found,
                             statusCode: HttpStatus.NOT_FOUND
-                        });
+                        }));
                     }
                 }
             })

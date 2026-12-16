@@ -6,6 +6,7 @@ import q from 'q';
 import _ from 'lodash';
 import logger from '../../util/logger';
 import parameterError from '../../util/parameterError';
+import OpenGateError from '../../util/OpenGateError';
 
 const ERROR_VALUE_NOT_ALLOWED = 'value is not allowed. The value should be formatted as follows: ';
 const ERROR_DATASTREAM_NOT_ALLOWED = 'Datastream is not allowed';
@@ -224,10 +225,10 @@ export default class SimpleBuilder extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -266,10 +267,10 @@ export default class SimpleBuilder extends BaseProvision {
                         statusCode: res.status
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -308,10 +309,10 @@ export default class SimpleBuilder extends BaseProvision {
                         statusCode: res.status
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

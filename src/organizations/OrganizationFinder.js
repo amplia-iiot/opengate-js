@@ -4,6 +4,7 @@ import ProvisionGenericFinder from '../ProvisionGenericFinder';
 
 import q from 'q';
 import HttpStatus from 'http-status-codes';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This class allows making GET requests to the organization resource in the OpenGate North API.
@@ -49,10 +50,10 @@ export default class OrganizationFinder extends ProvisionGenericFinder {
         this._executeWorkgroupRelation()
             .then(function (request) {
                 if (request.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         data: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     let globalData = request.data;
                     let organizations = {};
@@ -73,10 +74,10 @@ export default class OrganizationFinder extends ProvisionGenericFinder {
                             statusCode: request.statusCode
                         });
                     } else {
-                        defered.reject({
+                        defered.reject(new OpenGateError({
                             data: _error_not_found,
                             statusCode: HttpStatus.NOT_FOUND
-                        });
+                        }));
                     }
                 }
             })
@@ -102,10 +103,10 @@ export default class OrganizationFinder extends ProvisionGenericFinder {
             .get(workgroupsRelationsUrl, undefined, this._getExtraHeaders(), this._getUrlParameters())
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         data: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     defered.resolve({
                         data: req.body.workgroupRelation,

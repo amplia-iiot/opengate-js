@@ -2,6 +2,7 @@
 
 import q from 'q';
 import moment from 'moment';
+import OpenGateError from '../util/OpenGateError';
 
 const JOB_RESOURCE = '/jobs/';
 const TASK_RESOURCE = '/tasks/';
@@ -216,10 +217,10 @@ export default class OperationActions {
                         }
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: response.errors,
                         statusCode: response.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {
@@ -239,15 +240,15 @@ export default class OperationActions {
                 var data = response.data;
                 if (!data || Object.keys(data).length == 0) {
                     //BUG http://cm.amplia.es/jira/browse/ODMQA-1057
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: 'Operation with id ' + _this._operationId + ' not exists'
-                    });
+                    }));
                 } else {
                     let periodicityId = data.taskId;
                     if (!periodicityId) {
-                        defered.reject({
+                        defered.reject(new OpenGateError({
                             errors: 'Operation is not periodic!'
-                        });
+                        }));
                     } else {
                         _this._resource = _this._resource + periodicityId;
                         switch (action) {
@@ -274,9 +275,9 @@ export default class OperationActions {
                                     });
                                 break;
                             default:
-                                defered.reject({
+                                defered.reject(new OpenGateError({
                                     errors: 'Not implemented action: ' + action
-                                });
+                                }));
                         }
                     }
                 }
@@ -385,10 +386,10 @@ export default class OperationActions {
                         };
                         defered.resolve(response);
                     } else {
-                        defered.reject({
+                        defered.reject(new OpenGateError({
                             errors: response.errors,
                             statusCode: response.status
-                        });
+                        }));
                     }
                 }
             })
@@ -411,6 +412,6 @@ export default class OperationActions {
                     : error
             ];
         }
-        return error;
+        return OpenGateError.from(error);
     }
 }

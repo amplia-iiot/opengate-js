@@ -2,6 +2,7 @@
 
 import BaseProvision from '../provision/BaseProvision';
 import q from 'q';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  * This is a base object that contains all you can do about OperationType.
@@ -277,10 +278,10 @@ export default class OperationType extends BaseProvision {
                         statusCode: res.statusCode
                     });
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         errors: res.errors,
                         statusCode: res.statusCode
-                    });
+                    }));
                 }
             })
             .catch(error => {

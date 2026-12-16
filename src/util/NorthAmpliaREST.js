@@ -8,36 +8,15 @@ import mime from 'mime-types';
 import RequestSpec from './http/RequestSpec';
 import { register as registerMock } from './http/mockRouter';
 import logger from './logger';
-
-/** What a rejection says when nothing better is known; never repeated in its `message`. */
-const BROKEN = 'OGAPI: Something is broken. Please contact with your administrator.';
+import OpenGateError, { BROKEN } from './OpenGateError';
 
 /**
- * Gives a rejection a readable `message` and `toString()`. Both are non-enumerable, so the object
- * serialises, spreads and compares exactly as before; but code written the usual way,
- * `.catch(e => show(e.message || e))`, no longer shows "[object Object]".
- *
- * It is still a plain object, not an Error: that change waits for a major version.
+ * Turns the fields of a failed request into the rejection every caller receives.
  * @param {object} rejection
- * @return {object} the same object.
+ * @return {OpenGateError}
  */
 function readable(rejection) {
-    const errors = rejection.data && Array.isArray(rejection.data.errors) ? rejection.data.errors : [];
-    const first = errors[0] || {};
-    let message;
-    if (rejection.reason === 'invalid-path' || rejection.reason === 'read-only') {
-        message = first.message;
-    } else if (rejection.reason) {
-        const why = rejection.cause && rejection.cause.message ? ': ' + rejection.cause.message : '';
-        message = 'OGAPI: no response (' + rejection.reason + ')' + why;
-    } else {
-        const known = first.message === BROKEN ? '' : first.message;
-        const detail = known || first.description || (typeof rejection.data === 'string' ? rejection.data : '');
-        message = 'HTTP ' + rejection.statusCode + (detail ? ': ' + detail : '');
-    }
-    Object.defineProperty(rejection, 'message', { value: message, writable: true, configurable: true });
-    Object.defineProperty(rejection, 'toString', { value: () => message, writable: true, configurable: true });
-    return rejection;
+    return new OpenGateError(rejection);
 }
 
 /**

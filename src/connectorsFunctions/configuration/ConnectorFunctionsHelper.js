@@ -5,6 +5,7 @@ import q from 'q';
 import HttpStatus from 'http-status-codes';
 
 import { CONNECTOR_FUNCTION_SOUTH_PROTOCOLS, CONNECTOR_FUNCTION_PAYLOAD_TYPES } from '../_CONNECTOR_FUNCTIONS_ENUMS';
+import OpenGateError from '../../util/OpenGateError';
 
 /**
  * This class allows you to make GET requests to the ConnectorFunctionsHelper resource in the OpenGate North API.
@@ -85,10 +86,10 @@ export default class ConnectorFunctionsHelper extends GenericFinder {
             .get(this._composeUrl(), undefined, this._getExtraHeaders(), this._getUrlParameters())
             .then(req => {
                 if (req.statusCode === 204) {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         error: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 } else {
                     defered.resolve({
                         data: req,

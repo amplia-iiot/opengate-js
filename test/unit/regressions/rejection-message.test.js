@@ -3,14 +3,15 @@
  * `.catch(e => show(e.message || e))` -- showed the operator "[object Object]". Found by a widget
  * runtime on 16.3.0, on a datapoints search the platform refused with a 4xx.
  *
- * The rejection now carries a readable, non-enumerable `message` and `toString()`. It stays a plain
- * object with the same enumerable fields, so serialising, spreading and comparing it are unchanged;
- * turning it into an Error is left for a major version.
+ * The rejection now carries a readable, non-enumerable `message` and `toString()`, with the same
+ * enumerable fields, so serialising, spreading and comparing it are unchanged. Since 17.0.0 it is
+ * an OpenGateError (an Error) rather than a plain object.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createServer } from 'node:http';
 
 import OpenGateAPI from '../../../opengate-api-npm';
+import OpenGateError from '../../../src/util/OpenGateError';
 
 let server;
 let origin;
@@ -72,13 +73,13 @@ describe('a rejection reads as text', () => {
 });
 
 describe('the rejection is otherwise unchanged', () => {
-    it('keeps the same enumerable fields, the same JSON, and is still not an Error', async () => {
+    it('keeps the same enumerable fields, the same JSON, and is now an OpenGateError', async () => {
         const error = await rejectionOf(client().datapointsSearchBuilder().limit(10000, 1).build().execute());
 
         expect(Object.keys(error).sort()).toEqual(['data', 'headers', 'statusCode']);
         expect(JSON.parse(JSON.stringify(error))).not.toHaveProperty('message');
         expect({ ...error }).not.toHaveProperty('message');
-        expect(error).not.toBeInstanceOf(Error);
+        expect(error).toBeInstanceOf(OpenGateError);
         expect(error.statusCode).toBe(400);
         expect(error.data).toEqual({ errors: [{ code: 400, message: 'Page size must be at most 1000' }] });
     });

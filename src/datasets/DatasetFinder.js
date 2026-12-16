@@ -3,6 +3,7 @@
 import q from 'q';
 import GenericFinder from '../GenericFinder';
 import HttpStatus from 'http-status-codes';
+import OpenGateError from '../util/OpenGateError';
 
 /**
  *   This class allow make get request to DatasetFinder resource into Opengate North API.
@@ -68,10 +69,10 @@ export default class DatasetFinder extends GenericFinder {
                     });
 
                     if (!datasetId) {
-                        defered.reject({
+                        defered.reject(new OpenGateError({
                             error: _error_not_found,
                             statusCode: HttpStatus.NOT_FOUND
-                        });
+                        }));
                     } else {
                         _this._withId(organization + '/' + datasetId);
 
@@ -86,10 +87,10 @@ export default class DatasetFinder extends GenericFinder {
                             )
                             .then(req => {
                                 if (req.statusCode === 204) {
-                                    defered.reject({
+                                    defered.reject(new OpenGateError({
                                         error: _error_not_found,
                                         statusCode: HttpStatus.NOT_FOUND
-                                    });
+                                    }));
                                 } else {
                                     if (req.body) {
                                         var data = req.body[_entity] && req.body.provision ? req.body : req.body[_entity];
@@ -116,10 +117,10 @@ export default class DatasetFinder extends GenericFinder {
                             });
                     }
                 } else {
-                    defered.reject({
+                    defered.reject(new OpenGateError({
                         error: _error_not_found,
                         statusCode: HttpStatus.NOT_FOUND
-                    });
+                    }));
                 }
             })
             .catch(error => {
