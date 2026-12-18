@@ -9,15 +9,26 @@
  *
  *   - `body` is `{}`, not null, when there was nothing to parse.
  *   - `body` is the empty *string* when the response is JSON with an empty body.
- *   - `text` is `undefined`, not '', for a binary content type.
+ *   - `text` is the body as read, whatever the content type, unless it was asked for as a blob.
  *   - `header` and `headers` are the same object, with lower-cased keys.
  *
  * Each of those was measured against superagent 3.8 before being written down here; the
  * characterisation tests in test/unit/util/http-response.test.js hold them in place.
+ *
+ * Those measurements were taken on Node, and the browser build of superagent differed: it kept
+ * `text` for every non-blob response and left `body` null when it had no parser for the type. Code
+ * written for the browser (GenericFinder's "no body, so hand back the text") relied on that. `text`
+ * now follows the browser, and `hasParsedBody` tells the `{}` placeholder apart from a body that
+ * really was parsed, so that code works again without `body` changing shape.
  */
 
 const JSON_TYPE = /[/+]json($|[^+\w])/;
-const TEXT_TYPE = /^text\//;
+
+/**
+ * The `{}` bodies `buildResponse` put in place because it parsed nothing. Held weakly, so a response
+ * nobody references any more takes its placeholder with it.
+ */
+const PLACEHOLDER_BODIES = new WeakSet();
 
 const REASONS = {
     200: 'OK',
@@ -53,13 +64,14 @@ export function parseContentType(contentType) {
 }
 
 /**
- * Whether a content type is one superagent would have buffered into `text`. An absent type counts:
- * a response with no Content-Type still arrived with its text populated.
- * @param {!string} type - the mime type, without the charset.
+ * Whether a response carries a body that was actually parsed, as opposed to the `{}` placeholder
+ * `buildResponse` leaves when the content type had no parser (`text/plain`, `application/javascript`,
+ * ...). A JSON response whose body is literally `{}` is parsed, and so counts.
+ * @param {?object} response - a response built by `buildResponse`.
  * @return {boolean}
  */
-function _isTextLike(type) {
-    return type === '' || TEXT_TYPE.test(type) || JSON_TYPE.test(type) || /xml/.test(type) || type === 'application/x-www-form-urlencoded';
+export function hasParsedBody(response) {
+    return !!(response && response.body) && !PLACEHOLDER_BODIES.has(response.body);
 }
 
 /**
@@ -77,6 +89,7 @@ export function buildResponse(raw) {
 
     let body = {};
     let text;
+    PLACEHOLDER_BODIES.add(body);
 
     if (raw.asBlob) {
         body = raw.blob;
@@ -90,7 +103,10 @@ export function buildResponse(raw) {
         // `text && JSON.parse(text)` is superagent's own expression: an empty body short-circuits
         // to the empty string rather than becoming null or {}.
         body = text && JSON.parse(text);
-    } else if (_isTextLike(contentType.type)) {
+    } else {
+        // Kept whatever the type, as the browser build of superagent did: the transport has already
+        // read the body in full, and dropping it left callers of script and plain-file endpoints
+        // with nothing.
         text = raw.text;
     }
 

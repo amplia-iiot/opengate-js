@@ -4,6 +4,7 @@ import q from 'q';
 import GenericFinder from '../GenericFinder';
 import HttpStatus from 'http-status-codes';
 import OpenGateError from '../util/OpenGateError';
+import { hasParsedBody } from '../util/http/response';
 
 /**
  *   This class allow make get request to DatasetFinder resource into Opengate North API.
@@ -92,7 +93,7 @@ export default class DatasetFinder extends GenericFinder {
                                         statusCode: HttpStatus.NOT_FOUND
                                     }));
                                 } else {
-                                    if (req.body) {
+                                    if (hasParsedBody(req)) {
                                         var data = req.body[_entity] && req.body.provision ? req.body : req.body[_entity];
 
                                         defered.resolve({

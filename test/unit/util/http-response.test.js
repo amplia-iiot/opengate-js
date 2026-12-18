@@ -7,7 +7,9 @@
  *
  *   - `body` is `{}` when there was nothing to parse, and the empty *string* when the response is
  *     JSON with an empty body.
- *   - `text` is `undefined` for a binary content type, not ''.
+ *   - `text` is kept whatever the content type, unless the body was asked for as a blob. Here the
+ *     Node measurements were wrong for the browser, where superagent always kept it; the browser
+ *     behaviour is the one callers depended on (OUW-4977).
  *   - A JSON body that will not parse fails the whole request, rather than resolving with no body.
  *   - `header` and `headers` are the same object. `res.header.location` is read on 25 code paths.
  */
@@ -101,9 +103,10 @@ describe('the text', () => {
         expect(res.type).toBe('');
     });
 
-    it('is undefined, not empty, for a binary content type', async () => {
+    it('is kept for a content type with no parser, and the body stays the {} placeholder', async () => {
         const res = await get('binary');
-        expect(res.text).toBeUndefined();
+        expect(typeof res.text).toBe('string');
+        expect(res.text).toHaveLength(4);
         expect(res.body).toEqual({});
     });
 });
