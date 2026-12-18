@@ -9,6 +9,7 @@ import RequestSpec from './http/RequestSpec';
 import { register as registerMock } from './http/mockRouter';
 import logger from './logger';
 import OpenGateError, { BROKEN } from './OpenGateError';
+import { hasParsedBody } from './http/response';
 
 /**
  * Turns the fields of a failed request into the rejection every caller receives.
@@ -575,7 +576,9 @@ export default class NorthAmpliaREST {
                 };
 
                 if (typeof err.response !== 'undefined') {
-                    data = err.response.body ? err.response.body : errorMessage;
+                    // An HTML or plain-text error page leaves only the `{}` placeholder in `body`, which is
+                    // not something the server said: fall back to the library's own message.
+                    data = hasParsedBody(err.response) ? err.response.body : errorMessage;
                     headers = err.response.headers;
                     status = err.status;
                 } else {
