@@ -82,6 +82,9 @@ try {
 `network` covers a refused connection, a DNS failure and, in a browser, a CORS or CSP block: the browser reports all of them
 the same way, so the library cannot tell them apart. `reason` and `cause` are absent whenever the platform did answer.
 
+An answer whose body is not JSON, such as the HTML page a gateway returns with a `502`, keeps its real `statusCode`, and
+`data` holds the same generic message, `{ errors: [{ code: 502, message: ... }] }`. Before 17.0.0 `data` was an empty object.
+
 A path given to `ogapi.Napi` is relative to `north/v80/`. One that repeats it, such as `/north/v80/provision/...`, is
 rejected before it is sent, with `statusCode` `400` and `reason: 'invalid-path'`.
 
