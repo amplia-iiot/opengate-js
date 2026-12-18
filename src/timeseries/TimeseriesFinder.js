@@ -5,6 +5,7 @@ import GenericFinder from '../GenericFinder';
 import HttpStatus from 'http-status-codes';
 import parameterError from '../util/parameterError';
 import OpenGateError from '../util/OpenGateError';
+import { hasParsedBody } from '../util/http/response';
 
 /**
  * This class performs GET requests against the timeseries resource in the OpenGate North API.
@@ -113,7 +114,7 @@ export default class TimeseriesFinder extends GenericFinder {
                                         statusCode: HttpStatus.NOT_FOUND
                                     }));
                                 } else {
-                                    if (req.body) {
+                                    if (hasParsedBody(req)) {
                                         var data = req.body[_entity] && req.body.provision ? req.body : req.body[_entity];
                                         defered.resolve({
                                             data: data ? data : req.body,
